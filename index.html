@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AntoPair — Антонимы английского языка</title>
+<meta name="description" content="Английские антонимы с переводом и примерами. Учите по карточкам, проверяйте себя в тесте и в цепочке: слово → перевод → антоним → перевод.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236647e9'/%3E%3Cpath d='M8 12h14l-4-4M24 20H10l4 4' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--page:#fafafd;--paper:white;--ink:#202039;--text:#53546a;--muted:#797b91;--soft:#f7f7fc;--line:#e7e7f0;--accent:#6846e7;--tint:#f0ebff;--row:#fbfaff;--green:#10816c;--mint:#dbf8ee;--peach:#ffead9;--orange:#ae531b;--sky:#e1efff;--blue:#2765b8;--red:#d84b4b;--shadow:0 3px 9px #24214904}
+:root.dark{color-scheme:dark;--page:#161521;--paper:#211f31;--ink:#f5f3ff;--text:#cbc7e2;--muted:#a8a4be;--soft:#29263c;--line:#39364c;--accent:#b9a7ff;--tint:#3b305d;--row:#28243b;--green:#77e9cb;--mint:#16483e;--peach:#502f22;--orange:#ffb786;--sky:#1d3552;--blue:#9cc7ff;--red:#ff8a8a}
+body{margin:0;background:var(--page);color:var(--ink);font:500 15px/1.5 Manrope,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button,input{padding:0;border:0;background:none}
+button,select{cursor:pointer;touch-action:manipulation}
+button,i,.search,.track,nav,.bar,.meter,.tools,.thead,.ctrl,.dhead,.actions,.ex,footer,#summary,.heroBtns{display:flex;align-items:center}
+button{justify-content:center;gap:9px;font-weight:700;transition:background .15s,color .15s,box-shadow .15s,transform .15s}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #987dff;outline-offset:2px}
+i,svg{flex-shrink:0}
+[hidden]{display:none!important}
+.wrap{width:min(1120px,92%);margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{height:78px;justify-content:space-between;gap:14px}
+.brand{font-size:25px;letter-spacing:-1.1px;gap:0;font-weight:800}
+.brand svg{margin-right:9px}
+.brand span,.active,a:hover,footer button:hover,.speak:hover{color:var(--accent)}
+nav{gap:6px}
+nav button,.control,.secondary{padding:11px 16px;color:var(--text);border-radius:12px;font-size:14px}
+nav button:hover,.icon:hover,.secondary:hover,.control:hover{background:var(--soft);color:var(--accent)}
+nav .active,.control.on{background:var(--tint);color:var(--accent)}
+nav .chainNav{color:var(--accent)}
+.track{gap:18px}
+.meter{text-align:left;line-height:1.35;font-size:14px;gap:10px}
+#score small{display:block;color:var(--muted);font-weight:600;font-size:11.5px}
+.ring{background:conic-gradient(var(--accent) var(--p),var(--line) 0);width:33px;height:33px;border-radius:50%;display:grid;place-items:center}
+.ring:after{content:'';width:24px;height:24px;background:var(--paper);border-radius:50%}
+.icon{width:36px;height:36px;border-radius:10px;color:var(--muted);flex-shrink:0}
+.track .icon{border:1px solid var(--line);border-radius:50%;width:39px;height:39px;color:var(--text)}
+.hero{margin:30px 0 25px;border-radius:24px;background:linear-gradient(106deg,#f0ebff 0%,#eae4ff 50%,#ded5ff);position:relative;overflow:hidden;isolation:isolate}
+.intro{padding:34px 4%;color:#23203c}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(31px,3.4vw,44px);line-height:1.21;letter-spacing:-1.65px;font-weight:800}
+.hero p{color:#595573;font-size:16px;margin:9px 0 23px;font-weight:550;max-width:520px}
+.heroBtns{gap:10px;flex-wrap:wrap}
+.hero .secondary{background:#ffffffa8;border-color:#d9cffd;color:#4b3aa5}
+.hero .secondary:hover{background:white}
+.mascot{position:absolute;right:0;top:0;height:100%;max-width:45%;z-index:-1}
+.primary,.secondary{border-radius:12px;padding:0 21px;min-height:46px;font-weight:750;font-size:14px}
+.primary{color:white;background:#6946e9;box-shadow:0 3px 7px #5034b421;gap:12px}
+.primary:hover{background:#5935d4;transform:translateY(-1px)}
+.secondary{background:var(--soft);border:1px solid var(--line)}
+.tools{gap:12px;margin-bottom:18px}
+.control,.search{height:48px;border-radius:13px;border:1px solid var(--line);background:var(--paper);box-shadow:var(--shadow);color:var(--ink)}
+.control{padding:0 18px}
+.search{padding:0 15px;flex:1;gap:12px;color:var(--muted);min-width:0}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
+.search input{flex:1;min-width:0;font-size:15px;outline:none;color:var(--ink)}
+.search input::placeholder{color:var(--muted)}
+kbd{background:var(--soft);border:1px solid var(--line);width:24px;line-height:23px;border-radius:6px;text-align:center}
+#fc:empty{display:none}
+#summary{justify-content:space-between;gap:10px;font-size:14px;margin:0 0 16px;color:var(--text);flex-wrap:wrap}
+#summary button{color:var(--accent)}
+#table{border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:6.5% minmax(0,1fr) 34px minmax(0,1fr) 12% 8% 8% 5%;align-items:center}
+.thead{background:var(--soft);border-radius:17px 17px 0 0;position:sticky;top:0;z-index:2;box-shadow:0 1px var(--line);min-height:62px;font-size:13px;color:var(--text);font-weight:700;text-align:center}
+.thead b{justify-self:start;color:var(--ink);font-size:14px;display:flex;gap:9px;align-items:center}
+.v{background:var(--tint);color:var(--accent);font-size:12px;border-radius:7px;line-height:26px;min-width:35px;display:inline-block;text-align:center;font-weight:800;padding:0 7px}
+.two{background:var(--peach);color:var(--orange)}
+.entry{border-top:1px solid var(--line)}
+.entry:last-child{border-radius:0 0 17px 17px}
+.entry:hover,.entry.open{background:var(--row)}
+.entry .grid{min-height:84px;cursor:pointer}
+.grid>.icon,.lvl,.swap{justify-self:center}
+.swap{color:var(--accent);opacity:.55}
+.star{color:#b7b9ca}
+.star.on,.control.on[data-act=fav] i{color:#e5a420}
+.star.on svg,.on[data-act=fav] svg{fill:#ffce56}
+.cell{min-width:0;padding:12px 10px 12px 0}
+.word{display:flex;gap:6px;align-items:center;font-size:19px;line-height:1.28;letter-spacing:-.45px;font-weight:800;overflow-wrap:anywhere}
+.speak{width:29px;height:29px;flex-shrink:0;color:#9b9db2;border-radius:50%}
+.speak:hover,.speaking{background:var(--tint);color:var(--accent)}
+.ru{color:var(--text);font-size:14px;line-height:1.4;display:block;overflow-wrap:anywhere;margin-top:3px}
+.pos{font-size:12.5px;color:var(--muted);justify-self:center;font-weight:650}
+.level{font-size:12px;color:var(--text);border:1px solid var(--line);background:var(--soft);padding:3px 10px;border-radius:8px;justify-self:center;font-weight:750}
+.check span{display:grid;place-items:center;height:23px;width:23px;border-radius:50%;border:1.8px solid #c9cada;color:transparent}
+.check.on span{color:white;border-color:#27b895;background:#27b895}
+.check:not(.on):hover span{color:var(--accent);border-color:var(--accent)}
+.open .chev svg{transform:rotate(180deg)}
+.ex{padding:15px 2%;margin:0 5% 18px 6.5%;border-radius:12px;background:var(--tint);gap:16px}
+.ex p{flex:1;font-weight:700}.ex .ru{font-weight:550}
+.ex mark{background:none;color:var(--accent);font-weight:800}
+.ex mark.b{color:var(--orange)}
+.ex .speak{color:var(--accent)}
+.cover{color:var(--accent);background:var(--tint);border-radius:8px;padding:5px 12px;font-size:13px}
+footer{padding:30px 0 42px;gap:10px;flex-wrap:wrap;justify-content:center;color:var(--muted);font-size:13px}
+a,footer button{color:inherit;font-weight:600}
+.top{position:fixed;bottom:20px;right:18px;background:var(--paper);color:var(--accent);box-shadow:0 4px 20px #29284221;z-index:3;width:44px;height:44px;border-radius:50%}
+dialog{padding:0 26px 26px;background:var(--paper);color:var(--ink);border:none;border-radius:22px;width:min(520px,94vw);max-height:90dvh;box-shadow:0 25px 90px #20163430}
+dialog.wide{width:min(700px,94vw)}
+dialog::backdrop{background:#17142e60;backdrop-filter:blur(4px)}
+body:has(dialog[open]){overflow:hidden}
+.dhead{padding:21px 0 16px;justify-content:space-between;gap:12px;position:sticky;top:0;background:var(--paper);z-index:2}
+h2{font-size:23px;letter-spacing:-.65px}h3{font-size:18px}
+.ctrl{justify-content:space-between;gap:10px;padding:11px 0;color:var(--text);font-weight:650}
+select,.answer{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:11px;min-width:0;font-size:14px}
+.ctrl select{max-width:63%}
+input[type=checkbox]{accent-color:var(--accent);width:20px;height:20px}
+.actions{gap:12px;margin-top:22px}
+.actions>*{flex:1;min-width:0}
+.hint,.help p,.stats{font-size:14px;color:var(--text);line-height:1.55}
+.help p{margin:8px 0 18px}
+.stats{display:flex;justify-content:space-between}
+.progress{height:6px;border-radius:6px;background:var(--line);margin:10px 0 22px;overflow:hidden}
+.progress div{background:var(--accent);height:100%;border-radius:6px;transition:width .3s}
+.task{text-align:center;padding:23px 14px;background:var(--tint);border-radius:16px}
+.task .word{font-size:32px;justify-content:center}
+.task .speak{color:var(--accent)}
+.task .ru{font-size:16px}
+.studygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.studygrid>div{background:var(--soft);border:1px solid var(--line);padding:16px;border-radius:14px}
+.studygrid .word{margin-top:8px}
+.studygrid label{font-size:13px;font-weight:700;display:block}
+.answer{background:var(--paper);width:100%;margin:12px 0 4px;font-size:17px;outline:none}
+.answer:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
+.answer.bad,.bad{color:var(--red);border-color:currentColor}
+.answer.good{border-color:#27b895}
+.good{color:var(--green)}
+#panel .ex{margin:14px 0 0;padding:14px}
+#panel .hint{margin:12px 0}
+.empty{text-align:center;padding:46px 12px}
+.empty button{margin:20px auto 0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;padding:12px 20px;border-radius:12px;background:var(--ink);color:var(--paper);max-width:90%;z-index:5;font-size:14px}
+/* chain */
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.step{position:relative;background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:11px 10px 12px;min-height:96px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,background .2s}
+.step small{font-size:11px;font-weight:750;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;display:flex;gap:6px;align-items:center}
+.step small b{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--line);color:var(--text);font-size:10.5px}
+.step .val{font-size:17px;font-weight:800;letter-spacing:-.3px;line-height:1.25;overflow-wrap:anywhere}
+.step .val.q{color:var(--muted);opacity:.6}
+.step .fix{font-size:12.5px;color:var(--text);font-weight:600;line-height:1.35}
+.step .fix s{color:var(--red);opacity:.8}
+.step.now{border-color:var(--accent);background:var(--paper);box-shadow:0 0 0 3px var(--tint)}
+.step.now small b{background:var(--accent);color:white}
+.step.ok{border-color:#27b89566;background:var(--mint)}
+.step.ok small b{background:#27b895;color:white}
+.step.no{border-color:#d84b4b55;background:var(--peach)}
+.step.no small b{background:var(--red);color:white}
+.step.first{background:var(--tint);border-color:transparent}
+.step.first .val{color:var(--accent)}
+.step .speak{width:24px;height:24px;margin-left:auto}
+.ask{font-size:15px;font-weight:700;margin:4px 0 0}
+.ask span{color:var(--accent)}
+.feedback{min-height:24px;font-size:14px;font-weight:650;margin-top:6px}
+.score3{display:flex;justify-content:center;gap:8px;margin:10px 0 2px}
+.score3 i{width:30px;height:30px;border-radius:50%;justify-content:center;background:var(--line);color:white}
+.score3 .ok{background:#27b895}.score3 .no{background:var(--red)}
+@keyframes pop{0%{transform:scale(.96);opacity:.4}100%{transform:none;opacity:1}}
+.step.ok,.step.no{animation:pop .25s ease}
+@media(max-width:940px){
+.wrap{width:94%}.bar{height:72px}nav{gap:1px}nav button{padding:10px}.track{gap:10px}
+.hero p{font-size:14px}.intro{padding:28px 3.5%}
+.control{padding:0 13px}.grid{grid-template-columns:6% minmax(0,1fr) 28px minmax(0,1fr) 11% 8% 8% 5%}
+.word{font-size:17px;gap:3px}.ru{font-size:13px}.level{padding:3px 6px}
+}
+@media(max-width:760px){
+.bar{flex-wrap:wrap;height:auto;gap:10px;padding:11px 0 8px}.brand{font-size:22px}.brand svg{width:34px;height:34px}
+nav{order:3;width:100%;justify-content:space-between}nav button{flex:1;padding:10px 3px;font-size:13px;gap:6px}
+.track{gap:14px}.meter{font-size:13px}.ring{width:29px;height:29px}.ring:after{width:21px;height:21px}
+.hero{margin:16px 0;border-radius:17px}.intro{padding:23px 4%}.hero p{max-width:58%;margin:8px 0 17px;font-size:13px}
+h1{max-width:62%;font-size:clamp(25px,5.1vw,30px);letter-spacing:-.95px}
+.mascot{top:auto;bottom:0;right:-6%;max-width:56%;height:auto}
+.primary,.secondary{font-size:13px;min-height:43px;padding:0 14px;gap:8px}
+.tools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:13px}.tools .search{grid-column:1/-1;height:46px}.control{gap:6px;padding:0 4px;font-size:13px;height:42px}.search input{font-size:16px}kbd{display:none}
+#table{background:none;border:none;box-shadow:none}
+.grid{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);padding:0 12px;gap:6px}
+.thead{min-height:48px;border-radius:11px;background:var(--paper);margin-bottom:8px}.thead b{font-size:12px;gap:5px}
+.thead>span,.thead .star,.thead .pos,.thead .lvl,.thead .done{display:none}
+.entry{border:1px solid var(--line);border-radius:14px!important;background:var(--paper);margin-bottom:10px}
+.entry .grid{grid-template-rows:auto 41px;align-items:start;padding:0 12px 3px;gap:0 6px;position:relative}
+.cell{grid-row:1;padding:14px 0 12px}.entry .swap{grid-row:1;align-self:center}.word{font-size:16px;align-items:flex-start;line-height:1.4}.speak{width:23px;height:23px}
+.ru{font-size:12px}
+.entry .star{grid-area:2/1;justify-self:start}.entry .level{grid-area:2/1;align-self:center;justify-self:start;margin-left:43px;font-size:11px}
+.entry .pos{display:none}
+.entry .check{grid-area:2/3;justify-self:end;width:auto;gap:6px;padding:0 3px}.check:after{content:'Знаю';font-size:12px}.check span{width:19px;height:19px}
+.entry .chev{grid-area:2/3;justify-self:start;width:auto;gap:3px}.chev:before{content:'Пример';font-size:12px}.grid>.icon{align-self:center}
+.entry .grid:before{content:'';position:absolute;bottom:43px;height:1px;left:12px;right:12px;background:var(--line)}
+.ex{margin:0 9px 10px;padding:10px;gap:9px;font-size:14px}
+dialog{padding:0 16px 18px}.studygrid{gap:8px}.studygrid>div{padding:11px}.ctrl{font-size:14px}.ctrl select{font-size:13px;padding:10px 4px}
+.chain{grid-template-columns:repeat(2,minmax(0,1fr))}.step{min-height:82px}
+.cell .word{display:block}.cell .speak{display:inline-flex;vertical-align:middle;margin-left:4px;height:20px;width:18px}
+}
+@media(max-width:520px){
+.wrap{width:calc(100% - 28px)}.mascot{max-width:62%;right:-12%;bottom:10%}.intro{padding:20px 15px}.hero p{max-width:60%}
+.heroBtns .secondary{display:none}
+}
+@media(max-width:385px){h1{font-size:22px}.intro{padding:16px 12px}.hero .primary,.control{font-size:12px;padding:0 8px}.cell .word{font-size:15px}.track{gap:8px}nav button{font-size:12px;gap:4px}.actions{gap:6px}.actions button{padding-inline:7px}}
+</style></head>
+<body>
+<header><div class="wrap bar">
+<button data-act="home" class="brand" aria-label="AntoPair, словарь"><svg width="40" height="40" viewBox="0 0 42 42" fill="none" aria-hidden="true"><rect x="3" y="7" width="22" height="29" rx="6" transform="rotate(-12 3 7)" fill="#9881fa"/><rect x="17" y="8" width="22" height="29" rx="6" transform="rotate(10 17 8)" fill="#6845ed" stroke="var(--paper)" stroke-width="1.6"/><path d="M13 17h8l-2.5-2.5M27 26h-8l2.5 2.5" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Anto<span>Pair</span></button>
+<nav aria-label="Режим"><button data-act="home" class="active"><i data-i="book"></i>Словарь</button><button data-act="cards"><i data-i="cards"></i>Карточки</button><button data-act="quiz"><i data-i="target"></i>Тест</button><button data-act="chain" class="chainNav"><i data-i="link"></i>Цепочка</button></nav>
+<div class="track"><button data-act="learned" class="meter" title="Показать выученные"><span class="ring"></span><span id="score"></span></button><button data-act="theme" class="icon" aria-label="Сменить тему" title="Сменить тему"><i data-i="moon"></i></button></div>
+</div></header>
+<main class="wrap">
+<section class="hero"><div class="intro"><h1>Антонимы английского</h1>
+<p id="lead"></p>
+<div class="heroBtns"><button class="primary" data-act="chain">Тренировка «Цепочка» <i data-i="arrow"></i></button><button class="secondary" data-act="cards"><i data-i="cards"></i>Карточки</button></div></div>
+<svg viewBox="0 0 440 230" class="mascot" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <pattern id="graph" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" stroke="#fff" stroke-opacity=".65" stroke-width="1.6"/></pattern>
+ <linearGradient id="haze"><stop stop-color="white" stop-opacity="0"/><stop offset=".34" stop-color="white"/></linearGradient>
+ <mask id="fade"><rect width="100%" height="100%" fill="url(#haze)"/></mask>
+ <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9a3"/><stop offset="1" stop-color="#ffb066"/></linearGradient>
+ <linearGradient id="cool" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9f0ff"/><stop offset="1" stop-color="#8fc3ff"/></linearGradient>
+ <path id="spark" d="M0-12 Q2-2 10 0 Q2 2 0 12 Q-2 2-10 0 Q-2-2 0-12Z"/>
+</defs>
+<rect width="440" height="230" fill="url(#graph)" mask="url(#fade)"/>
+<ellipse cx="262" cy="207" rx="135" ry="9" fill="#c8b9fa"/>
+<g stroke="#292340" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-10 200 115)">
+ <rect x="140" y="40" width="112" height="150" rx="20" fill="url(#warm)"/>
+ <circle cx="196" cy="92" r="24" fill="#ffd34d"/>
+ <path d="M196 56v-7M196 135v-7M160 92h-7M239 92h-7M171 67l-5-5M226 122l-5-5M171 117l-5 5M226 62l-5 5" stroke-width="2.6"/>
+ <g fill="#2b2540" stroke="none"><circle cx="188" cy="90" r="3.2"/><circle cx="204" cy="90" r="3.2"/></g>
+ <path d="M189 99q7 6 14 0" stroke-width="2.4"/>
+ <text x="196" y="168" text-anchor="middle" font-family="Manrope,Arial" font-weight="800" font-size="26" fill="#7a3c10" stroke="none">hot</text>
+</g>
+<g transform="rotate(9 320 120)">
+ <rect x="268" y="46" width="112" height="150" rx="20" fill="url(#cool)"/>
+ <g stroke="#2765b8" stroke-width="3"><path d="M324 72v46M304 83l40 24M344 83l-40 24"/><path d="M318 76l6 5 6-5M318 114l6-5 6 5"/></g>
+ <text x="324" y="172" text-anchor="middle" font-family="Manrope,Arial" font-weight="800" font-size="26" fill="#1d4f91" stroke="none">cold</text>
+</g>
+<g fill="none" stroke="#6845ed" stroke-width="4"><path d="M226 26q40-22 78 2"/><path d="M296 18l9 10-12 5"/><path d="M304 214q-42 16-80-6"/><path d="M233 220l-9-12 13-3"/></g>
+<g stroke-width="2.2"><use href="#spark" x="110" y="64" fill="#fff"/><use href="#spark" x="404" y="40" fill="#ffda4c"/><use href="#spark" x="122" y="186" fill="#ffda4c"/><use href="#spark" x="414" y="180" fill="#fff"/></g>
+</g></svg>
+</section>
+<div class="tools">
+<label class="search"><i data-i="search"></i><input id="q" placeholder="Найти слово, антоним или перевод" aria-label="Найти слово, антоним или перевод" autocomplete="off" spellcheck="false"><kbd>/</kbd><button data-act="clear" class="icon" aria-label="Очистить поиск" hidden><i data-i="close"></i></button></label>
+<button class="control" data-act="fav" aria-pressed="false"><i data-i="star"></i>Избранное</button>
+<button class="control" data-act="filters"><i data-i="filter"></i>Фильтры<span id="fc"></span></button>
+<button class="control" data-act="view"><i data-i="eye"></i>Вид</button>
+</div>
+<div id="summary" hidden></div>
+<section id="table" aria-label="Словарь"><div class="thead grid"><span class="star"></span><b><span class="v">A</span>Слово</b><span></span><b><span class="v two">B</span>Антоним</b><span class="pos">Часть речи</span><span class="lvl">Уровень</span><span class="done">Знаю</span><span></span></div><div id="rows"></div></section>
+<footer>AntoPair <span>·</span> <button data-act="help">Как тренироваться</button><span>·</span><span>Прогресс сохраняется в этом браузере</span></footer>
+</main>
+<button data-act="top" class="icon top" aria-label="Вернуться к началу" hidden><i data-i="up"></i></button>
+<dialog aria-labelledby="dialogTitle"><div class="dhead"><h2 id="dialogTitle"></h2><button data-act="exit" class="icon" aria-label="Закрыть"><i data-i="close"></i></button></div><div id="panel"></div><div class="toast" role="status" hidden></div></dialog>
+<div class="toast" role="status" hidden></div>
+<script>
+// en | перевод | antonym | перевод антонима | часть речи | уровень | пример EN | пример RU
+const RAW=`big|большой, крупный|small|маленький, небольшой|adj|A1|The house is big, but the garden is small.|Дом большой, а сад маленький.
+hot|горячий, жаркий|cold|холодный|adj|A1|I like hot tea on cold days.|Я люблю горячий чай в холодные дни.
+good|хороший|bad|плохой|adj|A1|It wasn't a bad film, it was a good one!|Это был не плохой фильм, а хороший!
+new|новый|old|старый|adj|A1|I gave my old bike away and bought a new one.|Я отдал старый велосипед и купил новый.
+young|молодой|old|старый, пожилой|adj|A1|My grandpa is old, but he feels young.|Мой дедушка старый, но чувствует себя молодым.
+happy|счастливый, радостный|sad|грустный, печальный|adj|A1|She looked sad yesterday, but today she is happy.|Вчера она была грустной, а сегодня счастлива.
+fast|быстрый|slow|медленный|adj|A1|The bus is slow, the train is fast.|Автобус медленный, поезд быстрый.
+tall|высокий|short|низкий, невысокий|adj|A1|My brother is tall and my sister is short.|Мой брат высокий, а сестра низкая.
+long|длинный|short|короткий|adj|A1|Her hair was long, now it's short.|У неё были длинные волосы, теперь короткие.
+rich|богатый|poor|бедный|adj|A1|Money doesn't make a poor man rich in spirit.|Деньги не делают бедного человека богатым духом.
+easy|лёгкий, простой|difficult|трудный, сложный|adj|A1|The first task was easy, the second was difficult.|Первое задание было лёгким, второе — трудным.
+cheap|дешёвый|expensive|дорогой|adj|A1|This hotel is expensive; let's find a cheap one.|Этот отель дорогой, давай найдём дешёвый.
+clean|чистый|dirty|грязный|adj|A1|Put the dirty plates in the sink and take clean ones.|Положи грязные тарелки в раковину и возьми чистые.
+light|светлый|dark|тёмный|adj|A1|It gets dark early in winter and light late.|Зимой рано темнеет и поздно светает.
+light|лёгкий|heavy|тяжёлый|adj|A2|The box looks heavy, but it's light.|Коробка выглядит тяжёлой, но она лёгкая.
+full|полный|empty|пустой|adj|A2|The glass is half full or half empty?|Стакан наполовину полон или наполовину пуст?
+open|открытый|closed|закрытый|adj|A1|The shop is closed on Sunday and open on Monday.|Магазин закрыт в воскресенье и открыт в понедельник.
+early|ранний|late|поздний|adj|A1|I prefer early mornings to late nights.|Я предпочитаю ранние утра поздним вечерам.
+right|правильный, верный|wrong|неправильный, неверный|adj|A1|Is this the right answer or the wrong one?|Это правильный ответ или неправильный?
+strong|сильный|weak|слабый|adj|A2|The coffee is too weak, I like it strong.|Кофе слишком слабый, я люблю крепкий.
+wet|мокрый|dry|сухой|adj|A2|Take off your wet socks and put on dry ones.|Сними мокрые носки и надень сухие.
+thick|толстый|thin|тонкий|adj|A2|A thick book with thin pages.|Толстая книга с тонкими страницами.
+wide|широкий|narrow|узкий|adj|B1|The road is wide here but narrow in the village.|Здесь дорога широкая, а в деревне узкая.
+high|высокий|low|низкий|adj|A2|Prices are high in summer and low in winter.|Цены высокие летом и низкие зимой.
+loud|громкий|quiet|тихий|adj|A2|The music is too loud, I need a quiet place.|Музыка слишком громкая, мне нужно тихое место.
+hard|твёрдый, жёсткий|soft|мягкий|adj|A2|The bed is too hard, I prefer a soft one.|Кровать слишком жёсткая, я предпочитаю мягкую.
+beautiful|красивый|ugly|уродливый, некрасивый|adj|A2|An ugly duckling became a beautiful swan.|Гадкий утёнок стал красивым лебедем.
+safe|безопасный|dangerous|опасный|adj|A2|The river is dangerous, but the lake is safe.|Река опасна, а озеро безопасно.
+kind|добрый|cruel|жестокий|adj|B1|Be kind to animals, never cruel.|Будь добр к животным, никогда не будь жестоким.
+polite|вежливый|rude|грубый|adj|B1|He was rude to the waiter, which is not polite.|Он нагрубил официанту, а это невежливо.
+busy|занятой, занятый|free|свободный|adj|A2|I'm busy today but free tomorrow.|Сегодня я занят, а завтра свободен.
+true|истинный, правдивый, верный|false|ложный, неверный|adj|A2|Is the statement true or false?|Утверждение верно или ложно?
+alive|живой|dead|мёртвый|adj|A2|The plant looked dead, but it's still alive.|Растение казалось мёртвым, но оно ещё живое.
+sweet|сладкий|bitter|горький|adj|B1|Dark chocolate is bitter, milk chocolate is sweet.|Тёмный шоколад горький, молочный — сладкий.
+first|первый|last|последний|adj|A1|The first day was hard, the last was easy.|Первый день был трудным, последний — лёгким.
+near|близкий|far|далёкий|adj|A1|The station isn't far, it's quite near.|Станция не далеко, она совсем близко.
+interesting|интересный|boring|скучный|adj|A1|The book was boring, but the film was interesting.|Книга была скучной, а фильм интересным.
+healthy|здоровый|sick|больной|adj|A2|He was sick last week, now he's healthy again.|На прошлой неделе он болел, теперь снова здоров.
+same|одинаковый, тот же|different|разный, другой|adj|A1|We have the same name but different surnames.|У нас одинаковые имена, но разные фамилии.
+possible|возможный|impossible|невозможный|adj|A2|Nothing is impossible if it's possible to try.|Нет ничего невозможного, если можно попробовать.
+fat|толстый|slim|стройный, худой|adj|A2|The cat was fat, now it's slim.|Кот был толстым, теперь он стройный.
+married|женатый, замужем|single|холостой, одинокий|adj|A2|Are you married or single?|Вы женаты или холосты?
+asleep|спящий|awake|бодрствующий, не спящий|adj|B1|The baby is asleep, but I'm still awake.|Малыш спит, а я всё ещё не сплю.
+clever|умный|stupid|глупый|adj|A2|It was a stupid question with a clever answer.|Это был глупый вопрос с умным ответом.
+lazy|ленивый|hard-working|трудолюбивый|adj|B1|He's hard-working at work but lazy at home.|На работе он трудолюбивый, а дома ленивый.
+shy|застенчивый, стеснительный|confident|уверенный|adj|B1|She was shy as a child; now she's confident.|В детстве она была застенчивой, теперь уверенная.
+present|присутствующий|absent|отсутствующий|adj|B1|Ten students are present and two are absent.|Десять учеников присутствуют, двое отсутствуют.
+deep|глубокий|shallow|мелкий|adj|B1|The pool is shallow at one end and deep at the other.|Бассейн мелкий с одной стороны и глубокий с другой.
+smooth|гладкий|rough|грубый, шершавый|adj|B1|The table is smooth, but the wall is rough.|Стол гладкий, а стена шершавая.
+brave|храбрый, смелый|cowardly|трусливый|adj|B2|The cowardly lion wanted to be brave.|Трусливый лев хотел стать храбрым.
+generous|щедрый|greedy|жадный|adj|B1|Don't be greedy, be generous!|Не будь жадным, будь щедрым!
+honest|честный|dishonest|нечестный|adj|B1|An honest answer is better than a dishonest one.|Честный ответ лучше нечестного.
+ancient|древний|modern|современный|adj|B1|Ancient walls stand next to modern buildings.|Древние стены стоят рядом с современными зданиями.
+active|активный|passive|пассивный|adj|B1|Learn active words, not just passive ones.|Учи активную лексику, а не только пассивную.
+positive|положительный|negative|отрицательный|adj|B1|Every plan has positive and negative sides.|У каждого плана есть положительные и отрицательные стороны.
+public|общественный, публичный|private|частный, личный|adj|B1|This is a private beach, the public one is over there.|Это частный пляж, общественный — вон там.
+simple|простой|complex|сложный|adj|B1|A complex problem may have a simple solution.|У сложной задачи может быть простое решение.
+fresh|свежий|stale|чёрствый, несвежий|adj|B2|Throw away the stale bread and buy fresh.|Выброси чёрствый хлеб и купи свежий.
+common|распространённый, обычный|rare|редкий|adj|B1|This bird is common in Europe but rare in Asia.|Эта птица обычна в Европе, но редка в Азии.
+raw|сырой|cooked|приготовленный, варёный|adj|B1|Carrots can be eaten raw or cooked.|Морковь можно есть сырой или приготовленной.
+sharp|острый|blunt|тупой|adj|B2|This knife is blunt, give me a sharp one.|Этот нож тупой, дай мне острый.
+tight|тесный, тугой|loose|свободный, широкий|adj|B1|The jeans are tight, but the shirt is loose.|Джинсы тесные, а рубашка свободная.
+calm|спокойный|nervous|нервный|adj|B1|Stay calm, there's no reason to be nervous.|Сохраняй спокойствие, нет причин нервничать.
+cheerful|весёлый, жизнерадостный|gloomy|мрачный|adj|B2|A cheerful song on a gloomy day.|Весёлая песня в мрачный день.
+crowded|переполненный, людный|empty|пустой|adj|B1|The beach is crowded in July and empty in October.|Пляж переполнен в июле и пуст в октябре.
+tidy|аккуратный, опрятный|messy|неряшливый, беспорядочный|adj|B1|My desk is messy, but my room is tidy.|На столе у меня беспорядок, а в комнате порядок.
+sober|трезвый|drunk|пьяный|adj|B1|Drive only when you are sober, never drunk.|Садись за руль только трезвым, никогда пьяным.
+vertical|вертикальный|horizontal|горизонтальный|adj|B1|Draw a vertical line and a horizontal line.|Нарисуй вертикальную и горизонтальную линии.
+temporary|временный|permanent|постоянный|adj|B2|It's a temporary job, not a permanent one.|Это временная работа, а не постоянная.
+visible|видимый|invisible|невидимый|adj|B2|Some stars are visible, others are invisible to the eye.|Одни звёзды видны, другие невидимы глазу.
+legal|законный, легальный|illegal|незаконный, нелегальный|adj|B2|Parking here is illegal at night but legal by day.|Парковка здесь незаконна ночью, но разрешена днём.
+accurate|точный|inaccurate|неточный|adj|B2|The old map was inaccurate; the new one is accurate.|Старая карта была неточной, новая — точная.
+natural|естественный, натуральный|artificial|искусственный|adj|B2|Natural light is better than artificial light.|Естественный свет лучше искусственного.
+guilty|виновный, виноватый|innocent|невиновный|adj|B2|The court found him innocent, not guilty.|Суд признал его невиновным.
+optimistic|оптимистичный|pessimistic|пессимистичный|adj|B2|She's optimistic about the future, he's pessimistic.|Она оптимистично смотрит в будущее, он — пессимистично.
+major|главный, крупный|minor|незначительный, второстепенный|adj|B2|It's a minor problem, not a major one.|Это незначительная проблема, а не серьёзная.
+maximum|максимальный|minimum|минимальный|adj|B2|The minimum age is 18, the maximum is 65.|Минимальный возраст — 18 лет, максимальный — 65.
+optional|необязательный|compulsory|обязательный|adj|B2|English is compulsory, French is optional.|Английский обязателен, французский — по желанию.
+genuine|подлинный, настоящий|fake|поддельный, фальшивый|adj|B2|Is the painting genuine or fake?|Картина подлинная или подделка?
+internal|внутренний|external|внешний|adj|B2|The internal walls are white, the external ones are grey.|Внутренние стены белые, внешние — серые.
+domestic|внутренний, отечественный|foreign|иностранный, зарубежный|adj|B2|Domestic flights are cheaper than foreign ones.|Внутренние рейсы дешевле зарубежных.
+concrete|конкретный|abstract|абстрактный|adj|B2|Give me a concrete example, not an abstract idea.|Приведи конкретный пример, а не абстрактную идею.
+flexible|гибкий|rigid|жёсткий, негибкий|adj|B2|We need flexible rules, not rigid ones.|Нам нужны гибкие правила, а не жёсткие.
+mature|зрелый|immature|незрелый|adj|B2|He's 30 but still quite immature.|Ему 30, но он всё ещё довольно незрелый.
+superior|превосходящий, лучший|inferior|худший, низший|adj|C1|This model is superior; the old one is inferior.|Эта модель лучше, старая уступает ей.
+transparent|прозрачный|opaque|непрозрачный|adj|C1|Use transparent glass, not opaque.|Используй прозрачное стекло, а не матовое.
+humble|скромный|arrogant|высокомерный, надменный|adj|C1|Great people are often humble, not arrogant.|Великие люди часто скромны, а не высокомерны.
+eager|жаждущий, стремящийся|reluctant|неохотный|adj|C1|She was eager to start, but he was reluctant.|Она рвалась начать, а он не очень хотел.
+precise|точный|vague|расплывчатый, смутный|adj|C1|Your answer is vague; please be more precise.|Твой ответ расплывчатый, будь точнее.
+abundant|обильный, изобильный|scarce|скудный, дефицитный|adj|C1|Water is abundant here but scarce in the desert.|Здесь воды в изобилии, а в пустыне её мало.
+strict|строгий|lenient|снисходительный, мягкий|adj|C1|Mum is strict, but dad is lenient.|Мама строгая, а папа снисходительный.
+obvious|очевидный|obscure|неясный, малоизвестный|adj|C1|The reason was obscure at first, later it became obvious.|Сначала причина была неясна, потом стала очевидной.
+open|открывать|close|закрывать|verb|A1|Open the window and close the door, please.|Открой окно и закрой дверь, пожалуйста.
+buy|покупать|sell|продавать|verb|A1|I want to sell my car and buy a new one.|Я хочу продать машину и купить новую.
+come|приходить|go|уходить, идти|verb|A1|People come and go.|Люди приходят и уходят.
+start|начинать|finish|заканчивать|verb|A1|Classes start at 9 and finish at 3.|Занятия начинаются в 9 и заканчиваются в 3.
+win|выигрывать, побеждать|lose|проигрывать|verb|A2|You win some, you lose some.|Где-то выигрываешь, где-то проигрываешь.
+give|давать|take|брать|verb|A1|Give me your bag and take my umbrella.|Дай мне свою сумку и возьми мой зонт.
+push|толкать|pull|тянуть|verb|A2|Push the door, don't pull it.|Толкай дверь, не тяни.
+love|любить|hate|ненавидеть|verb|A1|I love summer but hate the heat.|Я люблю лето, но ненавижу жару.
+remember|помнить, вспоминать|forget|забывать|verb|A2|Remember to call me, don't forget!|Не забудь мне позвонить!
+arrive|прибывать, приезжать|leave|уезжать, уходить|verb|A2|We arrive on Monday and leave on Friday.|Мы приезжаем в понедельник и уезжаем в пятницу.
+ask|спрашивать|answer|отвечать|verb|A1|The teacher asked and I answered.|Учитель спросил, а я ответил.
+laugh|смеяться|cry|плакать|verb|A2|The film made me laugh and cry.|Фильм заставил меня и смеяться, и плакать.
+teach|учить, преподавать|learn|учиться, изучать|verb|A2|To teach is to learn twice.|Учить — значит учиться дважды.
+send|отправлять, посылать|receive|получать|verb|A2|I sent the letter, did you receive it?|Я отправил письмо, ты его получил?
+sit|сидеть, садиться|stand|стоять, вставать|verb|A1|Don't stand, please sit down.|Не стойте, садитесь, пожалуйста.
+live|жить|die|умирать|verb|A1|Flowers live in summer and die in autumn.|Цветы живут летом и умирают осенью.
+catch|ловить|throw|бросать|verb|A2|I throw the ball and you catch it.|Я бросаю мяч, а ты ловишь.
+hide|прятать, прятаться|find|находить|verb|A2|Hide the key where no one can find it.|Спрячь ключ там, где его никто не найдёт.
+wake up|просыпаться|fall asleep|засыпать|verb|A2|I fall asleep at 11 and wake up at 7.|Я засыпаю в 11 и просыпаюсь в 7.
+switch on|включать|switch off|выключать|verb|A2|Switch off the TV and switch on the lamp.|Выключи телевизор и включи лампу.
+accept|принимать|refuse|отказываться, отклонять|verb|B1|She refused the first offer but accepted the second.|Она отклонила первое предложение, но приняла второе.
+agree|соглашаться|disagree|не соглашаться|verb|B1|I agree with you, but Tom disagrees.|Я с тобой согласен, а Том нет.
+appear|появляться|disappear|исчезать|verb|B1|The sun appeared and the clouds disappeared.|Появилось солнце, и тучи исчезли.
+increase|увеличивать, расти|decrease|уменьшать, снижаться|verb|B1|Prices increase in summer and decrease in winter.|Цены растут летом и снижаются зимой.
+lend|одалживать, давать взаймы|borrow|занимать, брать взаймы|verb|B1|Can I borrow your pen? — Sure, I'll lend it to you.|Можно взять твою ручку? — Конечно, одолжу.
+attack|нападать, атаковать|defend|защищать|verb|B1|The best way to defend is to attack.|Лучшая защита — нападение.
+build|строить|destroy|разрушать|verb|B1|It takes years to build and a day to destroy.|Строить — годы, разрушить — день.
+allow|разрешать|forbid|запрещать|verb|B1|They allow pets but forbid smoking.|Они разрешают животных, но запрещают курить.
+save|экономить, копить|spend|тратить|verb|B1|Spend less and save more.|Трать меньше, копи больше.
+rise|подниматься, расти|fall|падать|verb|B1|Prices rise and fall.|Цены растут и падают.
+pass|сдать|fail|провалить|verb|B1|I failed the test last year, but passed it this year.|В прошлом году я провалил тест, а в этом сдал.
+whisper|шептать|shout|кричать|verb|B1|Don't shout, just whisper.|Не кричи, просто шепни.
+lead|вести, руководить|follow|следовать|verb|B1|You lead and I'll follow.|Ты веди, а я пойду следом.
+connect|соединять, подключать|disconnect|отключать, разъединять|verb|B1|Disconnect the old cable and connect the new one.|Отключи старый кабель и подключи новый.
+hire|нанимать|fire|увольнять|verb|B1|They fired the manager and hired a new one.|Они уволили менеджера и наняли нового.
+enter|входить|exit|выходить|verb|B1|Enter through the front door and exit through the back.|Входите через главный вход, выходите через задний.
+include|включать|exclude|исключать|verb|B2|The price includes breakfast but excludes dinner.|Цена включает завтрак, но не включает ужин.
+sink|тонуть|float|плавать, держаться на воде|verb|B2|Wood floats, but stone sinks.|Дерево плавает, а камень тонет.
+import|импортировать, ввозить|export|экспортировать, вывозить|verb|B2|The country exports oil and imports cars.|Страна экспортирует нефть и импортирует машины.
+admit|признавать|deny|отрицать|verb|B2|He denied it at first but admitted it later.|Сначала он это отрицал, но позже признал.
+reward|награждать|punish|наказывать|verb|B2|Reward good behaviour, don't just punish bad.|Поощряй хорошее поведение, а не только наказывай плохое.
+encourage|поощрять, ободрять|discourage|отговаривать, обескураживать|verb|B2|My parents encouraged me; my friends discouraged me.|Родители меня поддерживали, друзья отговаривали.
+praise|хвалить|criticise|критиковать|verb|B2|The boss praised the plan but criticised the budget.|Начальник похвалил план, но раскритиковал бюджет.
+obey|подчиняться, слушаться|disobey|не слушаться, ослушаться|verb|B2|Soldiers obey orders; children often disobey.|Солдаты подчиняются приказам, дети часто не слушаются.
+unite|объединять|divide|разделять|verb|B2|Music unites people, politics divides them.|Музыка объединяет людей, политика разделяет.
+approve|одобрять|reject|отклонять, отвергать|verb|B2|They rejected my first idea but approved the second.|Они отклонили мою первую идею, но одобрили вторую.
+gain|набирать, приобретать|lose|терять|verb|B2|I gained 3 kilos in winter and lost them in spring.|Зимой я набрал 3 кило, а весной сбросил.
+strengthen|укреплять, усиливать|weaken|ослаблять|verb|C1|Exercise strengthens muscles; stress weakens them.|Спорт укрепляет мышцы, стресс ослабляет.
+simplify|упрощать|complicate|усложнять|verb|C1|Don't complicate things, simplify them.|Не усложняй, упрощай.
+inhale|вдыхать|exhale|выдыхать|verb|C1|Inhale through your nose and exhale through your mouth.|Вдохни носом и выдохни ртом.
+ascend|подниматься, восходить|descend|спускаться|verb|C1|We ascended the mountain in the morning and descended at night.|Утром мы поднялись на гору, а ночью спустились.
+attach|прикреплять|detach|откреплять, отсоединять|verb|C1|Detach the old label and attach a new one.|Сними старую этикетку и прикрепи новую.
+expand|расширять, расширяться|shrink|сжиматься, сокращаться|verb|C1|Metal expands when heated and shrinks when cooled.|Металл расширяется при нагреве и сжимается при охлаждении.
+up|вверх|down|вниз|adv|A1|The lift goes up and down all day.|Лифт весь день ездит вверх и вниз.
+inside|внутри|outside|снаружи|adv|A1|It's cold outside, let's stay inside.|Снаружи холодно, давай останемся внутри.
+before|до, перед|after|после|adv|A1|Wash your hands before and after dinner.|Мой руки до и после ужина.
+always|всегда|never|никогда|adv|A1|I always drink coffee and never drink tea.|Я всегда пью кофе и никогда не пью чай.
+here|здесь|there|там|adv|A1|I'm here and you're there.|Я здесь, а ты там.
+left|налево, левый|right|направо, правый|adv|A1|Turn left, then right.|Поверни налево, потом направо.
+quickly|быстро|slowly|медленно|adv|A2|Speak slowly, not quickly.|Говори медленно, а не быстро.
+everywhere|везде, повсюду|nowhere|нигде|adv|A2|I looked everywhere, but the keys were nowhere.|Я искал везде, но ключей нигде не было.
+above|над, выше|below|под, ниже|adv|A2|The temperature is below zero, not above.|Температура ниже нуля, а не выше.
+often|часто|seldom|редко|adv|B1|I often read but seldom watch TV.|Я часто читаю, но редко смотрю телевизор.
+forward|вперёд|backward|назад|adv|B1|Take one step forward and two steps backward.|Шаг вперёд и два шага назад.
+together|вместе|apart|отдельно, порознь|adv|B1|We live apart but work together.|Мы живём порознь, но работаем вместе.
+day|день|night|ночь|noun|A1|Day and night, the city never sleeps.|День и ночь город не спит.
+summer|лето|winter|зима|noun|A1|Summer is hot and winter is cold.|Лето жаркое, а зима холодная.
+north|север|south|юг|noun|A1|Birds fly south in autumn and north in spring.|Птицы летят на юг осенью и на север весной.
+east|восток|west|запад|noun|A1|The sun rises in the east and sets in the west.|Солнце встаёт на востоке и садится на западе.
+husband|муж|wife|жена|noun|A1|Husband and wife went on holiday.|Муж и жена поехали в отпуск.
+boy|мальчик|girl|девочка|noun|A1|A boy and a girl are playing in the park.|Мальчик и девочка играют в парке.
+question|вопрос|answer|ответ|noun|A1|Every question has an answer.|На каждый вопрос есть ответ.
+king|король|queen|королева|noun|A2|The king and the queen live in a palace.|Король и королева живут во дворце.
+friend|друг|enemy|враг|noun|A2|Yesterday's enemy can be today's friend.|Вчерашний враг может стать сегодняшним другом.
+war|война|peace|мир|noun|A2|"War and Peace" is a famous novel.|«Война и мир» — известный роман.
+beginning|начало|end|конец|noun|A2|Every beginning has an end.|У каждого начала есть конец.
+past|прошлое|future|будущее|noun|A2|Learn from the past and plan for the future.|Учись на прошлом и планируй будущее.
+success|успех|failure|неудача, провал|noun|B1|Failure is the first step to success.|Неудача — первый шаг к успеху.
+truth|правда|lie|ложь|noun|B1|Tell the truth, not a lie.|Говори правду, а не ложь.
+advantage|преимущество|disadvantage|недостаток|noun|B1|Every choice has advantages and disadvantages.|У любого выбора есть преимущества и недостатки.
+strength|сила|weakness|слабость|noun|B1|Know your strengths and weaknesses.|Знай свои сильные и слабые стороны.
+sunrise|восход|sunset|закат|noun|B1|We watched the sunrise and the sunset on the beach.|Мы смотрели восход и закат на пляже.
+entrance|вход|exit|выход|noun|B1|The entrance is on the left, the exit on the right.|Вход слева, выход справа.
+birth|рождение|death|смерть|noun|B1|From birth to death.|От рождения до смерти.
+arrival|прибытие, приезд|departure|отправление, отъезд|noun|B1|Check the arrival and departure times.|Проверь время прибытия и отправления.
+health|здоровье|illness|болезнь|noun|B1|After a long illness, her health is better.|После долгой болезни её здоровье лучше.
+victory|победа|defeat|поражение|noun|B2|One team's victory is another team's defeat.|Победа одной команды — поражение другой.
+profit|прибыль|loss|убыток|noun|B2|The company made a profit this year after last year's loss.|В этом году компания получила прибыль после прошлогоднего убытка.
+joy|радость|sorrow|печаль, горе|noun|B2|Life is full of joy and sorrow.|Жизнь полна радости и печали.
+income|доход|expense|расход|noun|B2|Your expenses shouldn't be bigger than your income.|Расходы не должны превышать доход.
+heaven|рай, небеса|hell|ад|noun|B2|The holiday was heaven, the flight was hell.|Отпуск был раем, а перелёт — адом.
+majority|большинство|minority|меньшинство|noun|B2|The majority voted yes, a minority voted no.|Большинство проголосовало за, меньшинство — против.
+supply|предложение|demand|спрос|noun|C1|Prices depend on supply and demand.|Цены зависят от спроса и предложения.
+ally|союзник|opponent|противник, соперник|noun|C1|Yesterday's opponent became today's ally.|Вчерашний противник стал сегодняшним союзником.
+wisdom|мудрость|folly|глупость, безрассудство|noun|C1|With age comes wisdom, or sometimes folly.|С возрастом приходит мудрость, а иногда и глупость.`
+const slug=s=>s.toLowerCase().replace(/[^a-z]+/g,'_')
+const pairs=RAW.trim().split('\n').map((l,i)=>{const [en,ru,an,aru,pos,level,e1,e2]=l.split('|');return {id:slug(en+'-'+an),en,ru,an,aru,pos,level,ex:[e1,e2],rank:i}})
+const total=pairs.length,byId=new Map(pairs.map(p=>[p.id,p]))
+const posName={adj:'прилагательное',verb:'глагол',adv:'наречие',noun:'существительное'}
+const posShort={adj:'прил.',verb:'глаг.',adv:'нареч.',noun:'сущ.'}
+// word index: english word -> all translations and all antonyms
+const index=new Map()
+function addWord(w,ru,ant,p){const e=index.get(w)||{w,ru:new Set(),ants:new Set(),pairs:[]};ru.split(',').forEach(x=>e.ru.add(x.trim()));e.ants.add(ant);e.pairs.push(p);index.set(w,e)}
+pairs.forEach(p=>{addWord(p.en,p.ru,p.an,p);addWord(p.an,p.aru,p.en,p)})
+
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s))
+const icons={
+ book:'M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21',
+ cards:'M6 17 3 16Q1 16 2 13L5 4Q5 2 7 2L16 5 M11 6L21 8Q23 8 22 11L20 21Q20 23 17 22L8 20Q6 20 7 17L9 8Q9 6 11 6Z',
+ target:'M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9M17 12a5 5 0 1 1-5-5 5 5 0 0 1 5 5M12 12h.1',
+ link:'M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2',
+ moon:'M21 14A9.5 9.5 0 0 1 10 3 9.5 9.5 0 1 0 21 14Z',
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1V3M12 21V23M1 12H3M21 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4',
+ arrow:'M4 12H20M13 5L20 12 13 19',
+ swap:'M4 8H19L15 4M20 16H5L9 20',
+ search:'M18 10.5A7.5 7.5 0 1 1 3 10.5A7.5 7.5 0 1 1 18 10.5ZM16 16L21 21',
+ close:'M6 6L18 18M18 6L6 18',
+ filter:'M3 7H7M13 7H21M3 17H12M18 17H21M13 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M18 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ eye:'M2 12Q7 4 12 4T22 12Q17 20 12 20T2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ down:'M6 9L12 15 18 9',
+ up:'M6 15L12 9 18 15',
+ star:'M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9Z',
+ check:'M5 12.5L10 17.5 19 7',
+ audio:'M4 9.5H8L13 5V19L8 14.5H4ZM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11',
+ skip:'M5 5L13 12 5 19ZM15 5V19'
+}
+const icon=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[n]}"/></svg>`
+const paint=()=>$$('i[data-i]').forEach(x=>{x.innerHTML=icon(x.dataset.i);x.removeAttribute('data-i')})
+
+let store={}, timer
+try{store=JSON.parse(localStorage.getItem('antopair-1'))||{}}catch{}
+const known=new Set(store.known),stars=new Set(store.stars),review=new Set(store.review)
+let dark=store.dark??matchMedia('(prefers-color-scheme: dark)').matches, view={a:true,b:true,ru:true,...store.view}
+let best=store.best||0
+const fresh=()=>({level:'',pos:'',sort:'',status:''})
+let filters=fresh(),fav=false,shown=[],opened=new Set(),shownCells=new Set(),session=null
+const dialog=$('dialog'),panel=$('#panel'),q=$('#q')
+
+function toast(s){
+ const t=dialog.open?$('dialog .toast'):$('body>.toast')
+ clearTimeout(timer);$$('.toast').forEach(x=>x.hidden=true);t.textContent=s;t.hidden=false
+ timer=setTimeout(()=>t.hidden=true,3300)
+}
+function save(){
+ try{localStorage.setItem('antopair-1',JSON.stringify({known:[...known],stars:[...stars],review:[...review],dark,view,best}))}
+ catch{toast('Браузер не разрешает сохранять прогресс.')}
+}
+function meter(){
+ $('#score').innerHTML=known.size+' из '+total+'<small>Выучено</small>'
+ $('.ring').style.setProperty('--p',known.size/total*100+'%')
+ document.documentElement.classList.toggle('dark',dark)
+ $('[data-act=theme]').innerHTML=icon(dark?'sun':'moon')
+}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])
+const normalize=s=>s.trim().toLowerCase().replaceAll('ё','е').replace(/\s+/g,' ')
+const side=(p,j)=>j?{en:p.an,ru:p.aru}:{en:p.en,ru:p.ru}
+const badge=j=>`<b class="v ${j?'two':''}">${j?'B':'A'}</b>`
+const sound=(text,label='Послушать')=>`<button class="speak" data-act="sound" data-say="${esc(text)}" aria-label="${label} ${esc(text)}" title="Послушать">${icon('audio',17)}</button>`
+const word=(en)=>`<div class="word"><span lang="en">${en}</span>${sound(en)}</div>`
+const ruSpan=s=>`<span class="ru">${s}</span>`
+const full=(p,j)=>word(side(p,j).en)+ruSpan(side(p,j).ru)
+function example(p){
+ const mark=(s,w,c)=>s.replace(new RegExp('\\b('+w.split(' ').join('\\s+')+')\\b','i'),`<mark class="${c}">$1</mark>`)
+ const en=mark(mark(esc(p.ex[0]),p.en,''),p.an,'b')
+ return `<div class="ex"><p><span lang="en">${en}</span><span class="ru">${p.ex[1]}</span></p>${sound(p.ex[0],'Послушать пример')}</div>`
+}
+function cell(p,j){
+ const k=j?'b':'a',visible=shownCells.has(p.id+j),eng=view[k]||visible
+ const cover=`<button class="cover" data-act="reveal" data-j="${j}" aria-label="Открыть">${eng?'Перевод':'•••••'}</button>`
+ return `<div class="cell">${eng?word(side(p,j).en):cover}${(view.ru||visible)?ruSpan(side(p,j).ru):eng?cover:''}</div>`
+}
+function row(p){
+ const st=stars.has(p.id),k=known.has(p.id),o=opened.has(p.id)
+ return `<article class="entry ${o?'open':''}" data-id="${p.id}"><div class="grid">
+ <button class="icon star ${st?'on':''}" data-act="star" aria-label="Избранное: ${p.en} — ${p.an}" title="Избранное" aria-pressed="${st}">${icon('star',20)}</button>
+ ${cell(p,0)}<span class="swap">${icon('swap',20)}</span>${cell(p,1)}
+ <span class="pos">${posShort[p.pos]}</span>
+ <span class="level">${p.level}</span>
+ <button class="icon check ${k?'on':''}" data-act="know" aria-label="Знаю: ${p.en} — ${p.an}" title="Знаю" aria-pressed="${k}"><span>${icon('check',15)}</span></button>
+ <button class="icon chev" data-act="expand" aria-label="Пример" title="Показать пример" aria-expanded="${o}">${icon('down',17)}</button>
+ </div>${o?example(p):''}</article>`
+}
+function render(){
+ const term=normalize(q.value), f=filters
+ shown=pairs.filter(p=>(!fav||stars.has(p.id))&&(!f.level||p.level===f.level)&&(!f.pos||p.pos===f.pos)&&(!f.status||(f.status==='yes'?known.has(p.id):f.status==='no'?!known.has(p.id):review.has(p.id)))&&(!term||[p.en,p.ru,p.an,p.aru].some(s=>normalize(s).includes(term))))
+ if(f.sort)shown.sort((a,b)=>f.sort==='abc'?a.en.localeCompare(b.en):a.level.localeCompare(b.level)||a.rank-b.rank)
+ if(term){
+  const score=p=>[p.en,p.ru,p.an,p.aru].flatMap(s=>normalize(s).split(/, /)).reduce((m,s)=>Math.min(m,s===term?0:s.startsWith(term)?1:2),2)
+  shown.sort((a,b)=>score(a)-score(b))
+ }
+ $('#rows').innerHTML=shown.map(row).join('')||`<div class="empty"><h3>${fav&&!stars.size?'В избранном пока пусто':'Ничего не найдено'}</h3><p class="hint">${fav&&!stars.size?'Нажмите на звезду рядом с парой слов.':'Измените запрос или сбросьте фильтры.'}</p><button class="secondary" data-act="reset">Сбросить</button></div>`
+ const count=Object.values(f).filter(Boolean).length
+ $('#fc').textContent=count||''
+ $('[data-act=filters]').classList.toggle('on',!!count)
+ $('[data-act=fav]').classList.toggle('on',fav);$('[data-act=fav]').setAttribute('aria-pressed',fav)
+ $('[data-act=clear]').hidden=!q.value;$('kbd').hidden=!!q.value
+ $('#summary').hidden=!term&&!count&&!fav
+ $('#summary').innerHTML=`<span>Найдено ${shown.length} из ${total}${f.level?' · '+f.level:''}${f.pos?' · '+posName[f.pos]:''}${f.status?' · '+({yes:'Знаю',no:'Ещё учу',review:'На повторение'})[f.status]:''}</span><button data-act="reset">Сбросить всё ${icon('close',15)}</button>`
+ meter()
+}
+function reset(){filters=fresh();q.value='';fav=false;shownCells.clear();opened.clear();render()}
+function modal(title,html,wide=false){
+ $('#dialogTitle').textContent=title;panel.innerHTML=html;dialog.classList.toggle('wide',wide)
+ if(!dialog.open)dialog.showModal()
+ dialog.scrollTop=0
+}
+const btn=(action,label,cls='primary',type='button')=>`<button class="${cls}" data-act="${action}" type="${type}">${label}</button>`
+const actions=(left,right)=>`<div class="actions">${left+right}</div>`
+function select(title,id,options,value=''){
+ return `<label class="ctrl">${title}<select id="${id}">${Object.entries(options).map(([k,v])=>`<option value="${k}" ${value==k?'selected':''}>${v}</option>`).join('')}</select></label>`
+}
+const levels={'':'Любой',A1:'A1',A2:'A2',B1:'B1',B2:'B2',C1:'C1'}
+const posOpts={'':'Все',adj:'Прилагательные',verb:'Глаголы',adv:'Наречия',noun:'Существительные'}
+function openFilters(){
+ modal('Фильтры',select('Часть речи','pos',posOpts,filters.pos)+select('Уровень','level',levels,filters.level)+
+ select('Прогресс','status',{'':'Любой',no:'Ещё учу',yes:'Знаю',review:'На повторение'},filters.status)+
+ select('Порядок','sort',{'':'Сначала базовые',abc:'По алфавиту',level:'По уровню'},filters.sort)+actions(btn('resetF','Сбросить','secondary'),btn('apply','Применить')))
+}
+function openView(){
+ modal('Вид словаря','<p class="hint">Скройте слово, антоним или перевод для самопроверки. Нажмите на скрытое поле, чтобы увидеть ответ.</p>'+Object.entries({a:'A · Слово',b:'B · Антоним',ru:'Переводы'}).map(([k,label])=>`<label class="ctrl">${label}<input type="checkbox" data-view="${k}" ${view[k]?'checked':''}></label>`).join('')+actions('',btn('exit','Готово')))
+}
+function help(){
+ modal('Как тренироваться',`<div class="help"><b>Словарь</b><p>Пары противоположных слов с переводом и примером. Отмечайте выученные галочкой, а трудные — звездой.</p><b>Карточки</b><p>Видите слово — вспоминаете антоним, открываете ответ и честно оцениваете себя.</p><b>Тест</b><p>Впишите английский антоним к слову. Подходит любой антоним из словаря.</p><b>Цепочка</b><p>Появляется случайное английское слово. Нужно пройти 3 шага: <br>1) перевести его на русский, <br>2) написать английский антоним, <br>3) перевести антоним на русский.<br>Небольшие опечатки и другие окончания засчитываются.</p></div>`+actions('',btn('exit','Понятно')))
+}
+let voicesReady=false
+function speak(text,b){
+ if(!('speechSynthesis' in window))return toast('В этом браузере нет синтеза речи.')
+ speechSynthesis.cancel();$$('.speaking').forEach(x=>x.classList.remove('speaking'))
+ const u=new SpeechSynthesisUtterance(text)
+ const voices=speechSynthesis.getVoices()
+ u.voice=voices.find(x=>x.lang==='en-GB')||voices.find(x=>x.lang.startsWith('en'))||null
+ u.lang=u.voice?.lang||'en-GB';u.rate=.87
+ b?.classList.add('speaking');u.onend=()=>b?.classList.remove('speaking')
+ u.onerror=e=>{u.onend();if(!['interrupted','canceled'].includes(e.error))toast('Не удалось озвучить. Проверьте английский голос в браузере.')}
+ speechSynthesis.speak(u)
+}
+
+/* ---------- answer checking ---------- */
+const clean=s=>s.toLowerCase().replaceAll('ё','е').replace(/\(.*?\)/g,'').replace(/[.!?;:"«»]/g,'').replace(/\s+/g,' ').trim()
+const stemRu=s=>s.replace(/(ться|тись|ется|ется|ого|его|ому|ему|ый|ий|ой|ая|яя|ое|ее|ые|ие|ую|юю|ть|ся|а|я|о|е|ы|и)$/,'')
+function lev(a,b){
+ if(Math.abs(a.length-b.length)>1)return 2
+ const d=Array.from({length:a.length+1},(_,i)=>[i])
+ for(let j=1;j<=b.length;j++)d[0][j]=j
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1))
+ return d[a.length][b.length]
+}
+// returns {ok, typo, hit}
+// deny: words that must never be accepted through typo tolerance (e.g. the opposite word)
+function match(input,alts,ru,deny=[]){
+ const given=clean(input).split(/\s*[,;/]\s*/).filter(Boolean)
+ const list=[...alts].map(a=>clean(a)),no=[...deny].map(a=>clean(a))
+ const sq=s=>ru?s:s.replace(/[-\s]/g,'')
+ const same=(g,a)=>sq(g)===sq(a)||(ru&&stemRu(g).length>=3&&stemRu(g)===stemRu(a))
+ for(const g of given)for(const a of list)if(same(g,a))return {ok:true,hit:a}
+ for(const g of given){
+  if(no.some(d=>same(g,d)||lev(sq(g),sq(d))<=1))continue
+  for(const a of list)if(a.length>=5&&lev(sq(g),sq(a))<=1)return {ok:true,typo:true,hit:a}
+ }
+ return {ok:false}
+}
+const antRu=w=>[...index.get(w).ants].flatMap(a=>[...index.get(a).ru])
+const list3=s=>[...s].join(', ')
+
+/* ---------- cards & test ---------- */
+const toggle=(s,id)=>s.has(id)?s.delete(id):s.add(id)
+function poolOptions(){
+ const filterActive=shown.length!==pairs.length
+ return {...filterActive&&shown.length?{selection:'Текущая выборка · '+shown.length}:{},all:'Все пары · '+total,base:'Базовые 50',A1:'Уровень A1',A2:'Уровень A2',B1:'Уровень B1',B2:'Уровень B2',C1:'Уровень C1',adj:'Прилагательные',verb:'Глаголы',adv:'Наречия',noun:'Существительные',...stars.size?{stars:'Избранное · '+stars.size}:{},...review.size?{missed:'На повторение · '+review.size}:{},...known.size?{known:'Выученные · '+known.size}:{}}
+}
+function getPool(choice){
+ if(choice==='selection')return shown
+ return pairs.filter(p=>choice==='base'?p.rank<50:choice==='stars'?stars.has(p.id):choice==='missed'?review.has(p.id):choice==='known'?known.has(p.id):levels[choice]&&choice?p.level===choice:posName[choice]?p.pos===choice:true)
+}
+function setup(mode){
+ session={mode}
+ if(mode==='chain')return chainSetup()
+ modal(mode==='cards'?'Карточки':'Тест на антонимы',
+ '<p class="hint">'+(mode==='cards'?'Посмотрите на слово, вспомните антоним, откройте ответ и оцените себя.':'Впишите английский антоним. Если антонимов несколько, подойдёт любой из словаря.')+'</p>'+
+ select('Подборка','pool',poolOptions(),'all')+select('За раунд','amount',{'5':'5 слов','10':'10 слов','20':'20 слов',all:'Вся подборка'},'10')+
+ select('Показывать','dir',{rand:'Случайную сторону пары',a:'Слово (A)',b:'Антоним (B)'},'rand')+
+ '<p class="hint">Сначала идут слова на повторение, затем новые.</p>'+
+ actions(btn('exit','Отмена','secondary'),btn('start','Начать '+icon('arrow'))))
+}
+function start(){
+ const pool=getPool($('#pool').value),dir=$('#dir').value
+ if(!pool.length)return toast('В этой подборке нет слов.')
+ const sorted=pool.map(p=>({p,n:Math.random()+(review.has(p.id)?0:known.has(p.id)?2:1)})).sort((a,b)=>a.n-b.n).map(x=>({p:x.p,j:dir==='a'?0:dir==='b'?1:Math.random()<.5?0:1}))
+ round(sorted.slice(0,Number($('#amount').value)||pool.length))
+}
+function round(list){session={mode:session.mode,list,pos:0,wrong:[]};question()}
+function question(){
+ const {mode,list,pos,wrong}=session,card=mode==='cards',item=list[pos]
+ session.item=item;session.checked=false
+ if(!item){
+  modal('Раунд завершён',`<div class="task"><h2>${list.length-wrong.length} из ${list.length}</h2><p>${card?'Отмечено как выученные':'Верных ответов'}</p></div>`+
+  (wrong.length?'<p class="hint">На повторение</p>'+wrong.map(x=>`<p><b>${x.p.en} ⇄ ${x.p.an}</b> — ${x.p.ru} / ${x.p.aru}</p>`).join(''):'<p class="hint">Отлично! Все слова этого раунда отмечены как выученные.</p>')+
+  actions(btn('exit','К словарю','secondary'),wrong.length?btn('again','Повторить ошибки'):btn(mode,'Ещё раунд')))
+  return
+ }
+ const {p,j}=item,w=side(p,j)
+ const progress=`<div class="stats"><span>Слово ${pos+1} из ${list.length}</span><span>${card?'Знаю':'Верно'} · ${pos-wrong.length}</span></div><div class="progress"><div style="width:${pos/list.length*100}%"></div></div>`
+ const task=`<div class="task">${badge(j)}${full(p,j)}<p class="hint" style="margin-top:6px">${posName[p.pos]} · ${p.level}</p></div>`
+ modal(card?'Карточки':'Тест',progress+task+'<div id="response">'+(card?'<p class="hint">Какой у этого слова антоним?</p>'+actions('',btn('flip','Показать антоним')):`<form id="test"><label class="hint" for="ans" style="display:block;margin-top:16px">Антоним на английском</label><input id="ans" class="answer" lang="en" placeholder="Введите антоним" spellcheck="false" autocomplete="off" autocapitalize="off"><div id="result"></div><div id="feedback"></div>${actions(btn('skip','Не знаю','secondary'),btn('check','Проверить','primary','submit'))}</form>`)+'</div>')
+ if(!card)$('#ans').focus()
+}
+function flip(){
+ const {p,j}=session.item
+ $('#response').innerHTML='<div class="studygrid"><div>'+badge(j)+' Слово'+full(p,j)+'</div><div>'+badge(1-j)+' Антоним'+full(p,1-j)+'</div></div>'+example(p)+actions(btn('miss','Ещё учу','secondary'),btn('ok','Знаю '+icon('check')))
+}
+function record(p,ok){
+ if(ok){known.add(p.id);review.delete(p.id)}
+ else{known.delete(p.id);review.add(p.id)}
+ save();meter()
+}
+function verify(skip){
+ if(session.checked)return
+ const input=$('#ans'),{p,j}=session.item,w=side(p,j)
+ if(!skip&&!clean(input.value)){$('#feedback').innerHTML='<p class="hint">Впишите антоним или нажмите «Не знаю».</p>';input.focus();return}
+ const ants=index.get(w.en).ants
+ const r=skip?{ok:false}:match(input.value,ants,false,[w.en])
+ input.readOnly=true;input.classList.add(r.ok?'good':'bad')
+ if(!r.ok)session.wrong.push(session.item)
+ record(p,r.ok);session.checked=true
+ const other=side(p,1-j)
+ $('#feedback').innerHTML=`<p class="hint"><b class="${r.ok?'good':'bad'}">${r.ok?(r.typo?'Верно, но с опечаткой: ':'Верно!'):'Правильный ответ: '}</b>${r.ok&&!r.typo?'':` <b>${r.ok?r.hit:list3(ants)}</b>`}</p><div class="studygrid"><div>${badge(j)} Слово${full(p,j)}</div><div>${badge(1-j)} Антоним${full(p,1-j)}</div></div>`+example(p)
+ $('#test .actions').innerHTML=btn('next','Дальше '+icon('arrow'),'primary','submit')
+ $('[data-act=next]').focus()
+}
+function advance(){session.pos++;question()}
+
+/* ---------- chain training ---------- */
+function chainSetup(){
+ modal('Цепочка',`<p class="hint">Случайное английское слово → его <b>перевод</b> → <b>антоним</b> на английском → <b>перевод антонима</b>. Три шага — три балла за слово.</p>`+
+ select('Подборка','pool',poolOptions(),'all')+select('Слов в раунде','amount',{'5':'5 слов','10':'10 слов','20':'20 слов','0':'Без ограничения'},'10')+
+ `<div class="chain" style="margin-top:14px">${['Слово','Перевод','Антоним','Перевод'].map((t,i)=>`<div class="step ${i?'':'first'}"><small><b>${i||'EN'}</b>${t}</small><div class="val ${i?'q':''}">${['happy','счастливый','sad','грустный'][i]}</div></div>`).join('')}</div>`+
+ actions(btn('exit','Отмена','secondary'),btn('chainStart','Начать '+icon('arrow'))),true)
+}
+function chainStart(){
+ const pool=getPool($('#pool').value)
+ if(!pool.length)return toast('В этой подборке нет слов.')
+ session={mode:'chain',pool,limit:Number($('#amount').value),done:0,points:0,steps:0,history:[],recent:[]}
+ chainNext()
+}
+function pickWord(){
+ const {pool,recent}=session
+ // weighted: review words first, then unknown
+ let cand=pool.filter(p=>!recent.includes(p.id))
+ if(!cand.length)cand=pool
+ const weight=p=>review.has(p.id)?3:known.has(p.id)?1:2
+ let sum=cand.reduce((s,p)=>s+weight(p),0),r=Math.random()*sum
+ const p=cand.find(x=>(r-=weight(x))<0)||cand[0]
+ session.recent=[...recent,p.id].slice(-Math.min(8,Math.floor(pool.length/2)))
+ const j=Math.random()<.5?0:1
+ return {p,j,w:side(p,j).en}
+}
+function chainNext(){
+ const s=session
+ if(s.limit&&s.done>=s.limit)return chainEnd()
+ const {p,j,w}=pickWord()
+ s.cur={p,j,w,step:1,res:[null,null,null],given:['','',''],ant:null}
+ chainDraw()
+}
+function chainTiles(){
+ const c=session.cur,e=index.get(c.w)
+ const tile=(i,label,val,res,fix)=>`<div class="step ${i===0?'first':res===true?'ok':res===false?'no':c.step===i?'now':''}"><small><b>${i===0?'EN':res===true?'✓':res===false?'✕':i}</b>${label}</small><div class="val ${val?'':'q'}">${val||'?'}</div>${fix?`<div class="fix">${fix}</div>`:''}</div>`
+ const antWord=c.ant
+ const fix=(i,right)=>c.res[i-1]===false&&c.given[i-1]?`<s>${esc(c.given[i-1])}</s>`:c.res[i-1]==null?'':(c.typo&&c.typo[i-1]?'опечатка':'')
+ const firstVal=`<span style="display:flex;align-items:center;gap:4px" lang="en">${c.w}${sound(c.w)}</span>`
+ return `<div class="chain">
+ ${tile(0,'Слово',firstVal,null,posName[c.p.pos])}
+ ${tile(1,'Перевод',c.res[0]!=null?(c.res[0]?esc(c.given[0]):list3(e.ru)):'',c.res[0],fix(1))}
+ ${tile(2,'Антоним',antWord?`<span style="display:flex;align-items:center;gap:4px" lang="en">${antWord}${sound(antWord)}</span>`:'',c.res[1],fix(2))}
+ ${tile(3,'Перевод',c.res[2]!=null?(c.res[2]?esc(c.given[2]):list3(index.get(antWord).ru)):'',c.res[2],fix(3))}
+ </div>`
+}
+function chainDraw(msg=''){
+ const s=session,c=s.cur
+ const n=c.step>3?s.done:s.done+1
+ const head=`<div class="stats"><span>${s.limit?`Слово ${n} из ${s.limit}`:`Слово ${n}`}</span><span>Баллы · ${s.points} из ${s.steps}</span></div><div class="progress"><div style="width:${s.limit?s.done/s.limit*100:Math.min(100,s.steps?s.points/s.steps*100:0)}%"></div></div>`
+ let body
+ if(c.step<=3){
+  const prompts=[`Переведите <span lang="en">«${c.w}»</span> на русский`,`Напишите антоним к <span lang="en">«${c.w}»</span> на английском`,`Переведите антоним <span lang="en">«${c.ant}»</span> на русский`]
+  const ph=['Перевод на русском','Antonym in English','Перевод на русском']
+  body=`<form id="chainForm"><p class="ask">${prompts[c.step-1]}</p><input id="cAns" class="answer" lang="${c.step===2?'en':'ru'}" placeholder="${ph[c.step-1]}" spellcheck="false" autocomplete="off" autocapitalize="off"><div class="feedback">${msg}</div>${actions(btn('cSkip','Не знаю','secondary'),btn('cCheck','Проверить','primary','submit'))}</form>`
+ }else{
+  const ok=c.res.filter(Boolean).length
+  body=`<div class="score3">${c.res.map(r=>`<i class="${r?'ok':'no'}">${icon(r?'check':'close',16)}</i>`).join('')}</div><p class="hint" style="text-align:center"><b class="${ok===3?'good':ok?'':'bad'}">${ok===3?'Идеально! Вся цепочка верна.':ok?`Верно ${ok} из 3. Слово добавлено на повторение.`:'Ничего, это слово попадётся ещё раз.'}</b></p>`+example(c.p)+
+  `<form id="chainForm">${actions(btn('chainEnd','Закончить','secondary'),btn('chainGo','Следующее слово '+icon('arrow'),'primary','submit'))}</form>`
+ }
+ modal('Цепочка',head+chainTiles()+body,true)
+ const inp=$('#cAns');if(inp)inp.focus();else $('[data-act=chainGo]')?.focus()
+}
+function chainCheck(skip){
+ const s=session,c=s.cur,inp=$('#cAns')
+ if(!inp)return
+ const val=inp.value
+ if(!skip&&!clean(val)){$('.feedback').innerHTML='<span class="hint">Впишите ответ или нажмите «Не знаю».</span>';inp.focus();return}
+ const e=index.get(c.w)
+ let r={ok:false},i=c.step-1
+ c.typo=c.typo||[]
+ if(c.step===1){r=skip?r:match(val,e.ru,true,antRu(c.w))}
+ if(c.step===2){
+  r=skip?r:match(val,e.ants,false,[c.w])
+  c.ant=r.ok?r.hit:side(c.p,1-c.j).en
+  // r.hit is cleaned; map back to the original spelling
+  c.ant=[...e.ants].find(a=>clean(a)===c.ant)||c.ant
+ }
+ if(c.step===3){r=skip?r:match(val,index.get(c.ant).ru,true,e.ru)}
+ c.res[i]=r.ok;c.given[i]=skip?'':val.trim();c.typo[i]=!!r.typo
+ s.steps++;if(r.ok)s.points++
+ c.step++
+ let msg=''
+ if(c.step<=3)msg=r.ok?`<span class="good">${r.typo?'Засчитано, но есть опечатка.':'Верно!'}</span>`:`<span class="bad">${skip?'Ответ открыт.':'Неверно.'} Правильно: ${c.step===2?list3(e.ru):c.ant}</span>`
+ if(c.step>3){
+  s.done++
+  const all=c.res.every(Boolean)
+  record(c.p,all)
+  s.history.push(c)
+ }
+ chainDraw(msg)
+}
+function chainEnd(){
+ const s=session
+ if(!s||s.mode!=='chain')return
+ const pct=s.steps?Math.round(s.points/s.steps*100):0
+ if(s.points>best){best=s.points;save()}
+ const wrong=s.history.filter(c=>!c.res.every(Boolean))
+ modal('Цепочка завершена',`<div class="task"><h2>${s.points} из ${s.steps}</h2><p>баллов · ${pct}% верных шагов</p><p class="hint">Лучший результат: ${best}</p></div>`+
+ (wrong.length?'<p class="hint">На повторение</p>'+wrong.map(c=>`<p><b>${c.p.en} ⇄ ${c.p.an}</b> — ${c.p.ru} / ${c.p.aru}</p>`).join(''):s.history.length?'<p class="hint">Все цепочки пройдены без ошибок!</p>':'')+
+ actions(btn('exit','К словарю','secondary'),btn('chain','Ещё раунд')))
+ session={mode:'chainEnd'}
+}
+
+/* ---------- events ---------- */
+function stop(){dialog.close()}
+dialog.addEventListener('close',()=>{if(session){session=null;render()}if(window.speechSynthesis)speechSynthesis.cancel()})
+dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)stop()}})
+document.addEventListener('submit',e=>{
+ e.preventDefault()
+ if(e.target.id==='test')session.checked?advance():verify(false)
+ if(e.target.id==='chainForm')session.cur.step<=3?chainCheck(false):chainNext()
+})
+document.addEventListener('change',e=>{const k=e.target.dataset.view;if(k){view[k]=e.target.checked;shownCells.clear();save();render()}})
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button'), entry=e.target.closest('.entry')
+ if(!b&&!entry)return
+ if(b&&b.type==='submit'&&b.form)return
+ if(b)e.preventDefault()
+ const action=b?.dataset.act||'expand',id=entry?.dataset.id,p=byId.get(id)
+ switch(action){
+ case 'sound':return speak(b.dataset.say,b)
+ case 'expand':if(!entry||(!b&&window.getSelection()?.toString()))return;toggle(opened,id);break
+ case 'star':toggle(stars,id);save();if(fav)return render();break
+ case 'know':toggle(known,id);if(known.has(id))review.delete(id);save();break
+ case 'reveal':shownCells.add(id+b.dataset.j);break
+ case 'home':stop();reset();window.scrollTo({top:0,behavior:'smooth'});return
+ case 'learned':stop();reset();filters.status='yes';return render()
+ case 'theme':dark=!dark;save();return meter()
+ case 'fav':fav=!fav;return render()
+ case 'clear':q.value='';q.focus();return render()
+ case 'reset':return reset()
+ case 'filters':return openFilters()
+ case 'view':return openView()
+ case 'help':return help()
+ case 'apply':['level','pos','status','sort'].forEach(k=>filters[k]=$('#'+k).value);stop();return render()
+ case 'resetF':filters=fresh();stop();return render()
+ case 'top':return window.scrollTo({top:0,behavior:'smooth'})
+ case 'exit':return stop()
+ case 'cards':case 'quiz':case 'chain':return setup(action==='quiz'?'quiz':action)
+ case 'start':return start()
+ case 'again':session.list=session.wrong.map(x=>x);return round(session.list)
+ case 'flip':return flip()
+ case 'ok':case 'miss':{const ok=action==='ok';if(!ok)session.wrong.push(session.item);record(session.item.p,ok);return advance()}
+ case 'skip':return verify(true)
+ case 'chainStart':return chainStart()
+ case 'cSkip':return chainCheck(true)
+ case 'chainEnd':return chainEnd()
+ default:return
+ }
+ render()
+})
+q.addEventListener('input',render)
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!dialog.open&&document.activeElement!==q){e.preventDefault();q.focus()}if(e.key==='Escape'&&document.activeElement===q&&q.value){q.value='';render()}})
+addEventListener('scroll',()=>$('.top').hidden=scrollY<600,{passive:true})
+$('#lead').textContent=`${total} пар противоположных слов с переводом и примерами. Учите по карточкам и проверяйте себя в тесте и цепочке.`
+paint();render()
+</script>
+</body></html>
