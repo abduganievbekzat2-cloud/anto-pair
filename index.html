@@ -106,6 +106,13 @@ h2{font-size:23px;letter-spacing:-.65px}h3{font-size:18px}
 .ctrl{justify-content:space-between;gap:10px;padding:11px 0;color:var(--text);font-weight:650}
 select,.answer{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:11px;min-width:0;font-size:14px}
 .ctrl select{max-width:63%}
+.amount{width:96px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;font-weight:750;text-align:center;outline:none;color:var(--ink)}
+.amount:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin:-2px 0 2px}
+.chip{padding:6px 14px;border-radius:20px;background:var(--soft);border:1px solid var(--line);color:var(--text);font-size:13px}
+.chip:hover{color:var(--accent);border-color:var(--accent)}
+.chip.on{background:var(--tint);color:var(--accent);border-color:transparent}
+#amountHint{margin:6px 0 4px;font-size:12.5px;text-align:right}
 input[type=checkbox]{accent-color:var(--accent);width:20px;height:20px}
 .actions{gap:12px;margin-top:22px}
 .actions>*{flex:1;min-width:0}
@@ -487,7 +494,7 @@ function toast(s){
  timer=setTimeout(()=>t.hidden=true,3300)
 }
 function save(){
- try{localStorage.setItem('antopair-1',JSON.stringify({known:[...known],stars:[...stars],review:[...review],dark,view,best}))}
+ try{localStorage.setItem('antopair-1',JSON.stringify({known:[...known],stars:[...stars],review:[...review],dark,view,best,seen:Object.fromEntries(Object.entries(seen).map(([k,v])=>[k,[...v]]))}))}
  catch{toast('Браузер не разрешает сохранять прогресс.')}
 }
 function meter(){
@@ -617,26 +624,49 @@ function getPool(choice){
  if(choice==='selection')return shown
  return pairs.filter(p=>choice==='base'?p.rank<50:choice==='stars'?stars.has(p.id):choice==='missed'?review.has(p.id):choice==='known'?known.has(p.id):levels[choice]&&choice?p.level===choice:posName[choice]?p.pos===choice:true)
 }
+// how many words: user types any number, or taps a quick chip
+function amountField(){
+ return `<label class="ctrl">Сколько слов<input id="amount" class="amount" type="number" min="1" max="${total}" value="10" inputmode="numeric"></label><div class="chips">${[5,10,20,50].map(n=>`<button type="button" class="chip" data-act="amt" data-n="${n}">${n}</button>`).join('')}<button type="button" class="chip" data-act="amt" data-n="all">Все</button></div><p class="hint" id="amountHint"></p>`
+}
+function syncAmount(){
+ const a=$('#amount');if(!a)return
+ const n=getPool($('#pool').value).length,v=parseInt(a.value)
+ a.max=n
+ $$('.chip').forEach(c=>c.classList.toggle('on',c.dataset.n==='all'?v>=n:+c.dataset.n===v))
+ $('#amountHint').textContent=`В подборке ${n} ${plural(n,'слово','слова','слов')}. Можно вписать любое число от 1 до ${n}.`
+}
+const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?b:c
+const getAmount=n=>Math.max(1,Math.min(n,parseInt($('#amount').value)||10))
+// words already shown in a mode go to the end of the queue: no repeats until the whole set is done
+const seen={cards:new Set(store.seen?.cards),quiz:new Set(store.seen?.quiz),chain:new Set(store.seen?.chain)}
+function deck(pool,mode){
+ const s=seen[mode]
+ if(pool.every(p=>s.has(p.id)))pool.forEach(p=>s.delete(p.id))
+ return pool.map(p=>({p,n:Math.random()+(s.has(p.id)?10:0)+(review.has(p.id)?0:known.has(p.id)?2:1)})).sort((a,b)=>a.n-b.n).map(x=>x.p)
+}
+function markSeen(mode,p){seen[mode].add(p.id);save()}
 function setup(mode){
  session={mode}
  if(mode==='chain')return chainSetup()
  modal(mode==='cards'?'Карточки':'Тест на антонимы',
  '<p class="hint">'+(mode==='cards'?'Посмотрите на слово, вспомните антоним, откройте ответ и оцените себя.':'Впишите английский антоним. Если антонимов несколько, подойдёт любой из словаря.')+'</p>'+
- select('Подборка','pool',poolOptions(),'all')+select('За раунд','amount',{'5':'5 слов','10':'10 слов','20':'20 слов',all:'Вся подборка'},'10')+
+ select('Подборка','pool',poolOptions(),'all')+amountField()+
  select('Показывать','dir',{rand:'Случайную сторону пары',a:'Слово (A)',b:'Антоним (B)'},'rand')+
- '<p class="hint">Сначала идут слова на повторение, затем новые.</p>'+
+ '<p class="hint">Слова не повторяются: пока вы не пройдёте всю подборку, показываются только новые карточки.</p>'+
  actions(btn('exit','Отмена','secondary'),btn('start','Начать '+icon('arrow'))))
+ syncAmount()
 }
 function start(){
  const pool=getPool($('#pool').value),dir=$('#dir').value
  if(!pool.length)return toast('В этой подборке нет слов.')
- const sorted=pool.map(p=>({p,n:Math.random()+(review.has(p.id)?0:known.has(p.id)?2:1)})).sort((a,b)=>a.n-b.n).map(x=>({p:x.p,j:dir==='a'?0:dir==='b'?1:Math.random()<.5?0:1}))
- round(sorted.slice(0,Number($('#amount').value)||pool.length))
+ const list=deck(pool,session.mode).slice(0,getAmount(pool.length)).map(p=>({p,j:dir==='a'?0:dir==='b'?1:Math.random()<.5?0:1}))
+ round(list)
 }
 function round(list){session={mode:session.mode,list,pos:0,wrong:[]};question()}
 function question(){
  const {mode,list,pos,wrong}=session,card=mode==='cards',item=list[pos]
  session.item=item;session.checked=false
+ if(item)markSeen(mode,item.p)
  if(!item){
   modal('Раунд завершён',`<div class="task"><h2>${list.length-wrong.length} из ${list.length}</h2><p>${card?'Отмечено как выученные':'Верных ответов'}</p></div>`+
   (wrong.length?'<p class="hint">На повторение</p>'+wrong.map(x=>`<p><b>${x.p.en} ⇄ ${x.p.an}</b> — ${x.p.ru} / ${x.p.aru}</p>`).join(''):'<p class="hint">Отлично! Все слова этого раунда отмечены как выученные.</p>')+
@@ -677,32 +707,24 @@ function advance(){session.pos++;question()}
 /* ---------- chain training ---------- */
 function chainSetup(){
  modal('Цепочка',`<p class="hint">Случайное английское слово → его <b>перевод</b> → <b>антоним</b> на английском → <b>перевод антонима</b>. Три шага — три балла за слово.</p>`+
- select('Подборка','pool',poolOptions(),'all')+select('Слов в раунде','amount',{'5':'5 слов','10':'10 слов','20':'20 слов','0':'Без ограничения'},'10')+
+ select('Подборка','pool',poolOptions(),'all')+amountField()+
  `<div class="chain" style="margin-top:14px">${['Слово','Перевод','Антоним','Перевод'].map((t,i)=>`<div class="step ${i?'':'first'}"><small><b>${i||'EN'}</b>${t}</small><div class="val ${i?'q':''}">${['happy','счастливый','sad','грустный'][i]}</div></div>`).join('')}</div>`+
+ '<p class="hint">Слова не повторяются: каждое слово выпадает один раз, пока не пройдёте всю подборку.</p>'+
  actions(btn('exit','Отмена','secondary'),btn('chainStart','Начать '+icon('arrow'))),true)
+ syncAmount()
 }
 function chainStart(){
  const pool=getPool($('#pool').value)
  if(!pool.length)return toast('В этой подборке нет слов.')
- session={mode:'chain',pool,limit:Number($('#amount').value),done:0,points:0,steps:0,history:[],recent:[]}
+ const queue=deck(pool,'chain').slice(0,getAmount(pool.length))
+ session={mode:'chain',queue,limit:queue.length,done:0,points:0,steps:0,history:[]}
  chainNext()
-}
-function pickWord(){
- const {pool,recent}=session
- // weighted: review words first, then unknown
- let cand=pool.filter(p=>!recent.includes(p.id))
- if(!cand.length)cand=pool
- const weight=p=>review.has(p.id)?3:known.has(p.id)?1:2
- let sum=cand.reduce((s,p)=>s+weight(p),0),r=Math.random()*sum
- const p=cand.find(x=>(r-=weight(x))<0)||cand[0]
- session.recent=[...recent,p.id].slice(-Math.min(8,Math.floor(pool.length/2)))
- const j=Math.random()<.5?0:1
- return {p,j,w:side(p,j).en}
 }
 function chainNext(){
  const s=session
- if(s.limit&&s.done>=s.limit)return chainEnd()
- const {p,j,w}=pickWord()
+ if(s.done>=s.limit)return chainEnd()
+ const p=s.queue[s.done],j=Math.random()<.5?0:1,w=side(p,j).en
+ markSeen('chain',p)
  s.cur={p,j,w,step:1,res:[null,null,null],given:['','',''],ant:null}
  chainDraw()
 }
@@ -786,7 +808,8 @@ document.addEventListener('submit',e=>{
  if(e.target.id==='test')session.checked?advance():verify(false)
  if(e.target.id==='chainForm')session.cur.step<=3?chainCheck(false):chainNext()
 })
-document.addEventListener('change',e=>{const k=e.target.dataset.view;if(k){view[k]=e.target.checked;shownCells.clear();save();render()}})
+document.addEventListener('change',e=>{const k=e.target.dataset.view;if(k){view[k]=e.target.checked;shownCells.clear();save();render()}if(e.target.id==='pool')syncAmount()})
+document.addEventListener('input',e=>{if(e.target.id==='amount')syncAmount()})
 document.addEventListener('click',e=>{
  const b=e.target.closest('button'), entry=e.target.closest('.entry')
  if(!b&&!entry)return
@@ -819,6 +842,7 @@ document.addEventListener('click',e=>{
  case 'ok':case 'miss':{const ok=action==='ok';if(!ok)session.wrong.push(session.item);record(session.item.p,ok);return advance()}
  case 'skip':return verify(true)
  case 'chainStart':return chainStart()
+ case 'amt':{const n=getPool($('#pool').value).length;$('#amount').value=b.dataset.n==='all'?n:Math.min(n,+b.dataset.n);return syncAmount()}
  case 'cSkip':return chainCheck(true)
  case 'chainEnd':return chainEnd()
  default:return
