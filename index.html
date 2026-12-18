@@ -112,6 +112,23 @@ select,.answer{background:var(--soft);border:1px solid var(--line);border-radius
 .chip{padding:6px 14px;border-radius:20px;background:var(--soft);border:1px solid var(--line);color:var(--text);font-size:13px}
 .chip:hover{color:var(--accent);border-color:var(--accent)}
 .chip.on{background:var(--tint);color:var(--accent);border-color:transparent}
+.sentence{font-size:24px;font-weight:800;letter-spacing:-.4px;line-height:1.45}
+.sentence.small{font-size:15px;font-weight:650;letter-spacing:0;margin:6px 0}
+.prepDemo{margin:4px 0 6px;padding:16px}.prepDemo .sentence{font-size:18px}
+.blank{display:inline-block;min-width:64px;text-align:center;padding:0 10px;margin:0 2px;border-radius:9px;background:var(--paper);border:2px dashed var(--accent);color:var(--accent);line-height:1.35}
+.blank.ok{border-style:solid;border-color:#27b895;background:var(--mint);color:var(--green)}
+.blank.no{border-style:solid;border-color:var(--red);background:var(--peach);color:var(--red)}
+.topic{display:inline-block;font-size:11.5px;font-weight:750;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:8px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.choice{position:relative;min-height:64px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);font-size:24px;font-weight:800;color:var(--ink);box-shadow:var(--shadow)}
+.choice kbd{position:absolute;top:7px;left:8px;width:18px;line-height:17px;font-size:10.5px;color:var(--muted)}
+.choice:not(:disabled):hover{border-color:var(--accent);color:var(--accent);background:var(--tint);transform:translateY(-1px)}
+.choice:disabled{opacity:1;cursor:default}
+.choice.good{border-color:#27b895;background:var(--mint);color:var(--green)}
+.choice.bad{border-color:var(--red);background:var(--peach);color:var(--red)}
+#prepFb .ex{margin-top:14px}
+@media(max-width:520px){nav button{flex-direction:column;gap:2px;font-size:11.5px;padding:7px 2px}nav button svg{width:18px;height:18px}}
+@media(max-width:760px){.sentence{font-size:19px}.choice{min-height:56px;font-size:21px}.choice kbd{display:none}}
 #amountHint{margin:6px 0 4px;font-size:12.5px;text-align:right}
 input[type=checkbox]{accent-color:var(--accent);width:20px;height:20px}
 .actions{gap:12px;margin-top:22px}
@@ -207,13 +224,13 @@ dialog{padding:0 16px 18px}.studygrid{gap:8px}.studygrid>div{padding:11px}.ctrl{
 <body>
 <header><div class="wrap bar">
 <button data-act="home" class="brand" aria-label="AntoPair, словарь"><svg width="40" height="40" viewBox="0 0 42 42" fill="none" aria-hidden="true"><rect x="3" y="7" width="22" height="29" rx="6" transform="rotate(-12 3 7)" fill="#9881fa"/><rect x="17" y="8" width="22" height="29" rx="6" transform="rotate(10 17 8)" fill="#6845ed" stroke="var(--paper)" stroke-width="1.6"/><path d="M13 17h8l-2.5-2.5M27 26h-8l2.5 2.5" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Anto<span>Pair</span></button>
-<nav aria-label="Режим"><button data-act="home" class="active"><i data-i="book"></i>Словарь</button><button data-act="cards"><i data-i="cards"></i>Карточки</button><button data-act="quiz"><i data-i="target"></i>Тест</button><button data-act="chain" class="chainNav"><i data-i="link"></i>Цепочка</button></nav>
+<nav aria-label="Режим"><button data-act="home" class="active"><i data-i="book"></i>Словарь</button><button data-act="cards"><i data-i="cards"></i>Карточки</button><button data-act="quiz"><i data-i="target"></i>Тест</button><button data-act="chain" class="chainNav"><i data-i="link"></i>Цепочка</button><button data-act="prep" class="chainNav"><i data-i="pin"></i>In/On/At</button></nav>
 <div class="track"><button data-act="learned" class="meter" title="Показать выученные"><span class="ring"></span><span id="score"></span></button><button data-act="theme" class="icon" aria-label="Сменить тему" title="Сменить тему"><i data-i="moon"></i></button></div>
 </div></header>
 <main class="wrap">
 <section class="hero"><div class="intro"><h1>Антонимы английского</h1>
 <p id="lead"></p>
-<div class="heroBtns"><button class="primary" data-act="chain">Тренировка «Цепочка» <i data-i="arrow"></i></button><button class="secondary" data-act="cards"><i data-i="cards"></i>Карточки</button></div></div>
+<div class="heroBtns"><button class="primary" data-act="chain">Тренировка «Цепочка» <i data-i="arrow"></i></button><button class="secondary" data-act="prep"><i data-i="pin"></i>Тест In / On / At</button></div></div>
 <svg viewBox="0 0 440 230" class="mascot" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <pattern id="graph" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" stroke="#fff" stroke-opacity=".65" stroke-width="1.6"/></pattern>
@@ -474,7 +491,8 @@ const icons={
  star:'M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9Z',
  check:'M5 12.5L10 17.5 19 7',
  audio:'M4 9.5H8L13 5V19L8 14.5H4ZM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11',
- skip:'M5 5L13 12 5 19ZM15 5V19'
+ skip:'M5 5L13 12 5 19ZM15 5V19',
+ pin:'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21ZM14.5 9.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0'
 }
 const icon=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[n]}"/></svg>`
 const paint=()=>$$('i[data-i]').forEach(x=>{x.innerHTML=icon(x.dataset.i);x.removeAttribute('data-i')})
@@ -494,7 +512,7 @@ function toast(s){
  timer=setTimeout(()=>t.hidden=true,3300)
 }
 function save(){
- try{localStorage.setItem('antopair-1',JSON.stringify({known:[...known],stars:[...stars],review:[...review],dark,view,best,seen:Object.fromEntries(Object.entries(seen).map(([k,v])=>[k,[...v]]))}))}
+ try{localStorage.setItem('antopair-1',JSON.stringify({known:[...known],stars:[...stars],review:[...review],dark,view,best,prepReview:[...(typeof prepReview!=="undefined"?prepReview:[])],seen:Object.fromEntries(Object.entries(seen).map(([k,v])=>[k,[...v]]))}))}
  catch{toast('Браузер не разрешает сохранять прогресс.')}
 }
 function meter(){
@@ -626,16 +644,17 @@ function getPool(choice){
 }
 // how many words: user types any number, or taps a quick chip
 function amountField(){
- return `<label class="ctrl">Сколько слов<input id="amount" class="amount" type="number" min="1" max="${total}" value="10" inputmode="numeric"></label><div class="chips">${[5,10,20,50].map(n=>`<button type="button" class="chip" data-act="amt" data-n="${n}">${n}</button>`).join('')}<button type="button" class="chip" data-act="amt" data-n="all">Все</button></div><p class="hint" id="amountHint"></p>`
+ return `<label class="ctrl">Сколько ${session?.mode==='prep'?'фраз':'слов'}<input id="amount" class="amount" type="number" min="1" max="${total}" value="10" inputmode="numeric"></label><div class="chips">${[5,10,20,50].map(n=>`<button type="button" class="chip" data-act="amt" data-n="${n}">${n}</button>`).join('')}<button type="button" class="chip" data-act="amt" data-n="all">Все</button></div><p class="hint" id="amountHint"></p>`
 }
 function syncAmount(){
  const a=$('#amount');if(!a)return
- const n=getPool($('#pool').value).length,v=parseInt(a.value)
+ const n=poolSize(),v=parseInt(a.value)
  a.max=n
  $$('.chip').forEach(c=>c.classList.toggle('on',c.dataset.n==='all'?v>=n:+c.dataset.n===v))
- $('#amountHint').textContent=`В подборке ${n} ${plural(n,'слово','слова','слов')}. Можно вписать любое число от 1 до ${n}.`
+ $('#amountHint').textContent=`В подборке ${n} ${session?.mode==='prep'?plural(n,'фраза','фразы','фраз'):plural(n,'слово','слова','слов')}. Можно вписать любое число от 1 до ${n}.`
 }
 const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?b:c
+const poolSize=()=>(session?.mode==='prep'?prepPool($('#pool').value):getPool($('#pool').value)).length
 const getAmount=n=>Math.max(1,Math.min(n,parseInt($('#amount').value)||10))
 // words already shown in a mode go to the end of the queue: no repeats until the whole set is done
 const seen={cards:new Set(store.seen?.cards),quiz:new Set(store.seen?.quiz),chain:new Set(store.seen?.chain)}
@@ -799,6 +818,218 @@ function chainEnd(){
  session={mode:'chainEnd'}
 }
 
+/* ---------- in / on / at ---------- */
+// фраза (___ = пропуск) | ответ (несколько через /) | тема | правило | перевод
+const PREP_RAW=`We start ___ 7 o'clock.|at|time|clock|Мы начинаем в 7 часов.
+The film ends ___ half past nine.|at|time|clock|Фильм заканчивается в половине десятого.
+I'll call you ___ 5:30.|at|time|clock|Я позвоню тебе в 5:30.
+Owls hunt ___ night.|at|time|point|Совы охотятся ночью.
+Let's meet ___ noon.|at|time|point|Давай встретимся в полдень.
+The party finished ___ midnight.|at|time|point|Вечеринка закончилась в полночь.
+We give presents ___ Christmas.|at|time|holiday|Мы дарим подарки на Рождество.
+The shops are closed ___ Easter.|at|time|holiday|Магазины закрыты на Пасху.
+I'm busy ___ the moment.|at|time|point|Сейчас я занят.
+We had a picnic ___ lunchtime.|at|time|point|У нас был пикник в обеденное время.
+The birds sing ___ sunrise.|at|time|point|Птицы поют на рассвете.
+We watched the sea ___ sunset.|at|time|point|Мы смотрели на море на закате.
+They both spoke ___ the same time.|at|time|point|Они оба заговорили одновременно.
+Pay ___ the end of the month.|at|time|point|Заплати в конце месяца.
+I relax ___ the weekend.|at/on|time|weekend|Я отдыхаю на выходных.
+See you ___ Monday!|on|time|day|Увидимся в понедельник!
+I have English ___ Friday morning.|on|time|daypart|У меня английский в пятницу утром.
+We'll go out ___ Saturday night.|on|time|daypart|Мы сходим куда-нибудь в субботу вечером.
+I got a cake ___ my birthday.|on|time|day|На день рождения мне подарили торт.
+She was born ___ 5 May.|on|time|date|Она родилась 5 мая.
+The exam is ___ the 1st of June.|on|time|date|Экзамен 1 июня.
+We open presents ___ Christmas Day.|on|time|holiday2|Мы открываем подарки в Рождество (в сам день).
+There are fireworks ___ New Year's Eve.|on|time|holiday2|В канун Нового года запускают фейерверки.
+The office is open ___ weekdays.|on|time|day|Офис работает по будням.
+It happened ___ a cold winter morning.|on|time|daypart|Это случилось холодным зимним утром.
+My birthday is ___ July.|in|time|period|Мой день рождения в июле.
+She moved here ___ 2019.|in|time|period|Она переехала сюда в 2019 году.
+It's very hot ___ summer.|in|time|period|Летом очень жарко.
+I drink coffee ___ the morning.|in|time|daypart2|Я пью кофе утром.
+I sleep a little ___ the afternoon.|in|time|daypart2|Я немного сплю днём.
+We watch TV ___ the evening.|in|time|daypart2|Мы смотрим телевизор вечером.
+The house was built ___ the 19th century.|in|time|period|Дом построили в XIX веке.
+This song was popular ___ the 1990s.|in|time|period|Эта песня была популярна в 1990-х.
+It often snows ___ winter.|in|time|period|Зимой часто идёт снег.
+I'll be ready ___ five minutes.|in|time|future|Я буду готов через пять минут.
+The course starts ___ two weeks.|in|time|future|Курс начнётся через две недели.
+People lived differently ___ the past.|in|time|period|В прошлом люди жили иначе.
+Robots will do this ___ the future.|in|time|period|В будущем это будут делать роботы.
+The train left exactly ___ time.|on|time|ontime|Поезд ушёл точно по расписанию.
+We arrived just ___ time to see the start.|in|time|intime|Мы приехали как раз вовремя, чтобы увидеть начало.
+I'll wait for you ___ the bus stop.|at|place|point|Я подожду тебя на автобусной остановке.
+I'm ___ home now.|at|place|homework|Я сейчас дома.
+She is still ___ work.|at|place|homework|Она ещё на работе.
+The kids are ___ school.|at|place|homework|Дети в школе.
+Let's meet ___ the airport.|at|place|point|Давай встретимся в аэропорту.
+Someone is ___ the door.|at|place|point|Кто-то у двери.
+We met ___ a party.|at|place|event|Мы познакомились на вечеринке.
+I saw her ___ the concert.|at|place|event|Я видел её на концерте.
+Write your name ___ the top of the page.|at|place|point|Напиши своё имя вверху страницы.
+There's a lake ___ the bottom of the hill.|at|place|point|У подножия холма есть озеро.
+He lives ___ 25 Baker Street.|at|place|address|Он живёт на Бейкер-стрит, 25.
+The family is sitting ___ the table.|at|place|point|Семья сидит за столом.
+Turn left ___ the traffic lights.|at|place|point|Поверните налево на светофоре.
+The café is ___ the end of the street.|at|place|point|Кафе в конце улицы.
+There's a picture ___ the wall.|on|place|surface|На стене висит картина.
+Don't sit ___ the floor.|on|place|surface|Не сиди на полу.
+Your keys are ___ the table.|on|place|surface|Твои ключи на столе.
+We live ___ the second floor.|on|place|floor|Мы живём на втором (третьем) этаже.
+There's a spider ___ the ceiling.|on|place|surface|На потолке паук.
+We spent the day ___ the beach.|on|place|surface|Мы провели день на пляже.
+The bank is ___ the left.|on|place|side|Банк слева.
+Look at the photo ___ page 5.|on|place|surface|Посмотри на фото на странице 5.
+The answer is ___ the screen.|on|place|surface|Ответ на экране.
+They live ___ a small island.|on|place|surface|Они живут на маленьком острове.
+What's ___ the menu today?|on|place|surface|Что сегодня в меню?
+I heard it ___ the radio.|on|place|media|Я слышал это по радио.
+What's ___ TV tonight?|on|place|media|Что сегодня по телевизору?
+I found it ___ the internet.|on|place|media|Я нашёл это в интернете.
+She's ___ the phone right now.|on|place|media|Она сейчас разговаривает по телефону.
+They have a house ___ the coast.|on|place|line|У них дом на побережье.
+Paris is ___ the Seine.|on|place|line|Париж стоит на Сене.
+My uncle works ___ a farm.|on|place|surface|Мой дядя работает на ферме.
+The shop is ___ Main Street.|on/in|place|street|Магазин на Главной улице.
+The cat is ___ the box.|in|place|inside|Кот в коробке.
+Mum is ___ the kitchen.|in|place|inside|Мама на кухне.
+I live ___ London.|in|place|city|Я живу в Лондоне.
+They work ___ Japan.|in|place|city|Они работают в Японии.
+He's still ___ bed.|in|place|inside|Он всё ещё в постели.
+The kids are playing ___ the garden.|in|place|inside|Дети играют в саду.
+Who is the man ___ this photo?|in|place|picture|Кто этот мужчина на фото?
+There are no clouds ___ the sky.|in|place|inside|На небе нет облаков.
+It's the tallest building ___ the world.|in|place|city|Это самое высокое здание в мире.
+Look at yourself ___ the mirror.|in|place|picture|Посмотри на себя в зеркало.
+I read about it ___ the newspaper.|in|place|picture|Я прочитал об этом в газете.
+Grandpa is ___ hospital.|in|place|inside|Дедушка в больнице.
+We waited ___ a long queue.|in|place|inside|Мы ждали в длинной очереди.
+Put the vase ___ the middle of the table.|in|place|inside|Поставь вазу в середину стола.
+There's a lamp ___ the corner of the room.|in|place|inside|В углу комнаты стоит лампа.
+The kids are swimming ___ the water.|in|place|inside|Дети плавают в воде.
+We got lost ___ the forest.|in|place|inside|Мы заблудились в лесу.
+My phone is ___ my pocket.|in|place|inside|Мой телефон в кармане.
+I'm ___ the bus now.|on|transport|public|Я сейчас в автобусе.
+I read books ___ the train.|on|transport|public|Я читаю книги в поезде.
+I slept ___ the plane.|on|transport|public|Я спал в самолёте.
+We had dinner ___ the ship.|on|transport|public|Мы ужинали на корабле.
+I go to school ___ foot.|on|transport|foot|Я хожу в школу пешком.
+She came ___ her bike.|on|transport|ride|Она приехала на велосипеде.
+He rode ___ a horse.|on|transport|ride|Он ехал верхом на лошади.
+My bag is ___ the car.|in|transport|car|Моя сумка в машине.
+We went to the station ___ a taxi.|in|transport|car|Мы поехали на вокзал на такси.
+They flew ___ a helicopter.|in|transport|car|Они летели на вертолёте.
+We crossed the lake ___ a small boat.|in|transport|car|Мы переплыли озеро на маленькой лодке.
+We are ___ holiday in Spain.|on|expr|fix|Мы в отпуске в Испании.
+I didn't do it ___ purpose!|on|expr|fix|Я сделал это не нарочно!
+The building is ___ fire!|on|expr|fix|Здание горит!
+These shoes are ___ sale.|on|expr|fix|Эти туфли продаются со скидкой.
+He's in Berlin ___ business.|on|expr|fix|Он в Берлине по делам.
+I'll buy bread ___ the way home.|on|expr|fix|Я куплю хлеб по дороге домой.
+___ average, I sleep 7 hours.|on|expr|fix|В среднем я сплю 7 часов.
+The doctor is ___ duty tonight.|on|expr|fix|Врач сегодня дежурит.
+___ fact, I've never been there.|in|expr|fix|На самом деле я там никогда не был.
+They are ___ love.|in|expr|fix|Они влюблены.
+Sorry, I'm ___ a hurry.|in|expr|fix|Извини, я спешу.
+The animals are ___ danger.|in|expr|fix|Животные в опасности.
+___ the end, we found the hotel.|in|expr|inend|В конце концов мы нашли отель.
+___ my opinion, it's a great idea.|in|expr|fix|По-моему, это отличная идея.
+Say it ___ English, please.|in|expr|fix|Скажи это по-английски, пожалуйста.
+Can I pay ___ cash?|in|expr|fix|Могу я заплатить наличными?
+She's ___ a good mood today.|in|expr|fix|Сегодня у неё хорошее настроение.
+___ first, I didn't like it.|at|expr|fix|Сначала мне это не понравилось.
+___ last, the rain stopped!|at|expr|fix|Наконец-то дождь прекратился!
+Call me ___ least once a week.|at|expr|fix|Звони мне хотя бы раз в неделю.
+Come here ___ once!|at|expr|fix|Иди сюда немедленно!
+I'm not tired ___ all.|at|expr|fix|Я совсем не устал.
+Your health is ___ risk.|at|expr|fix|Твоё здоровье под угрозой.
+She feels ___ peace here.|at|expr|fix|Здесь ей спокойно.
+He is good ___ maths.|at|expr|fix|Он хорош в математике.`
+const prepRules={
+ clock:'<b>at</b> + точное время: at 7 o\'clock, at 5:30.',
+ point:'<b>at</b> + точка во времени или пространстве: at night, at noon, at the bus stop, at the door.',
+ holiday:'<b>at</b> + праздник целиком (без слова Day): at Christmas, at Easter.',
+ holiday2:'<b>on</b> + конкретный день праздника: on Christmas Day, on New Year\'s Eve.',
+ weekend:'В британском английском <b>at</b> the weekend, в американском <b>on</b> the weekend. Засчитываются оба.',
+ day:'<b>on</b> + день недели или особый день: on Monday, on my birthday.',
+ date:'<b>on</b> + дата: on 5 May, on the 1st of June.',
+ daypart:'<b>on</b> + день + часть суток: on Friday morning, on a cold evening.',
+ daypart2:'<b>in</b> + часть суток без дня: in the morning, in the evening (но at night).',
+ period:'<b>in</b> + месяц, год, сезон, век, длинный период: in July, in 2019, in summer.',
+ future:'<b>in</b> + через сколько времени: in five minutes = через пять минут.',
+ ontime:'<b>on time</b> — точно по расписанию, без опоздания.',
+ intime:'<b>in time</b> — заранее, успеть к чему-то.',
+ homework:'Устойчиво: <b>at</b> home, at work, at school.',
+ event:'<b>at</b> + мероприятие: at a party, at a concert, at a meeting.',
+ address:'<b>at</b> + адрес с номером дома: at 25 Baker Street.',
+ surface:'<b>on</b> + поверхность: on the wall, on the table, on the beach, on page 5.',
+ floor:'<b>on</b> + этаж: on the second floor.',
+ side:'<b>on</b> the left / on the right.',
+ media:'<b>on</b> + радио, ТВ, интернет, телефон: on TV, on the internet.',
+ line:'<b>on</b> + линия: река, побережье, дорога: on the coast, on the river.',
+ street:'Улица без номера: <b>on</b> Main Street (амер.), <b>in</b> Main Street (брит.). Засчитываются оба.',
+ inside:'<b>in</b> + внутри пространства: in the box, in the kitchen, in the forest.',
+ city:'<b>in</b> + город, страна, мир: in London, in Japan, in the world.',
+ picture:'<b>in</b> + изображение, отражение, текст: in the photo, in the mirror, in the newspaper.',
+ public:'<b>on</b> + общественный транспорт: on the bus, on the train, on a plane.',
+ foot:'<b>on</b> foot — пешком (устойчивое выражение).',
+ ride:'<b>on</b> + то, на чём сидят верхом: on a bike, on a horse.',
+ car:'<b>in</b> + машина, такси, маленькая лодка, вертолёт (в них нельзя встать и пройтись).',
+ inend:'<b>in the end</b> — в конце концов; <b>at the end</b> (of) — в конце чего-то.',
+ fix:'Устойчивое выражение: запоминается целиком.'
+}
+const prepTopics={time:'Время',place:'Место',transport:'Транспорт',expr:'Выражения'}
+const preps=PREP_RAW.trim().split('\n').map((l,i)=>{const [s,ans,topic,rule,ru]=l.split('|');return {id:'prep'+i,s,ans:ans.split('/'),topic,rule,ru}})
+const prepReview=new Set(store.prepReview)
+seen.prep=new Set(store.seen?.prep)
+function prepPool(v){return preps.filter(x=>v==='all'||!v?true:v==='missed'?prepReview.has(x.id):x.topic===v)}
+const blank=(s,fill='',cls='')=>esc(s).replace('___',`<span class="blank ${cls}">${fill||'&nbsp;?&nbsp;'}</span>`)
+function prepSetup(){
+ session={mode:'prep'}
+ const opts={all:'Все фразы · '+preps.length,...Object.fromEntries(Object.entries(prepTopics).map(([k,v])=>[k,v+' · '+prepPool(k).length])),...prepReview.size?{missed:'Мои ошибки · '+prepReview.size}:{}}
+ modal('In / On / At',`<p class="hint">Появляется фраза с пропуском — выберите правильный предлог. После ответа покажем правило и перевод.</p><div class="task prepDemo"><p class="sentence">See you <span class="blank">on</span> Monday!</p></div>`+
+ select('Тема','pool',opts,'all')+amountField()+
+ '<p class="hint">Фразы не повторяются, пока не пройдёте всю тему. Подсказка: можно нажимать клавиши 1, 2, 3.</p>'+
+ actions(btn('exit','Отмена','secondary'),btn('prepStart','Начать '+icon('arrow'))))
+ syncAmount()
+}
+function prepStart(){
+ const pool=prepPool($('#pool').value)
+ if(!pool.length)return toast('В этой теме нет фраз.')
+ const list=deck(pool,'prep').slice(0,getAmount(pool.length))
+ session={mode:'prep',list,pos:0,wrong:[],done:false}
+ prepQuestion()
+}
+function prepQuestion(){
+ const s=session,x=s.list[s.pos]
+ s.item=x;s.done=false
+ if(!x){
+  const ok=s.list.length-s.wrong.length
+  modal('Тест завершён',`<div class="task"><h2>${ok} из ${s.list.length}</h2><p>верных ответов</p></div>`+
+  (s.wrong.length?'<p class="hint">Ошибки</p>'+s.wrong.map(w=>`<p class="sentence small">${blank(w.s,w.ans.join(' / '),'ok')}</p>`).join(''):'<p class="hint">Без единой ошибки — отлично!</p>')+
+  actions(btn('exit','К словарю','secondary'),s.wrong.length?btn('prepAgain','Повторить ошибки'):btn('prep','Ещё раунд')))
+  return
+ }
+ markSeen('prep',x)
+ const head=`<div class="stats"><span>Фраза ${s.pos+1} из ${s.list.length}</span><span>Верно · ${s.pos-s.wrong.length}</span></div><div class="progress"><div style="width:${s.pos/s.list.length*100}%"></div></div>`
+ modal('In / On / At',head+`<div class="task"><small class="topic">${prepTopics[x.topic]}</small><p class="sentence" lang="en">${blank(x.s)}</p></div><div class="choices">${['in','on','at'].map((p,i)=>`<button type="button" class="choice" data-act="pick" data-p="${p}"><kbd>${i+1}</kbd>${p}</button>`).join('')}</div><div id="prepFb"></div>`)
+}
+function prepPick(p){
+ const s=session,x=s.item
+ if(!x||s.done)return
+ s.done=true
+ const ok=x.ans.includes(p)
+ if(ok)prepReview.delete(x.id);else{prepReview.add(x.id);s.wrong.push(x)}
+ save()
+ $$('.choice').forEach(b=>{b.disabled=true;const v=b.dataset.p;if(x.ans.includes(v))b.classList.add('good');else if(v===p)b.classList.add('bad')})
+ $('.sentence').innerHTML=blank(x.s,ok?p:x.ans.join(' / '),ok?'ok':'no')
+ $('#prepFb').innerHTML=`<p class="hint"><b class="${ok?'good':'bad'}">${ok?'Верно!':`Неверно: нужно ${x.ans.join(' / ')}`}</b></p><div class="ex"><p><span>${prepRules[x.rule]}</span><span class="ru">${x.ru}</span></p>${sound(x.s.replace('___',x.ans[0]),'Послушать фразу')}</div>`+
+ `<form id="prepForm">${actions('',btn('prepNext','Дальше '+icon('arrow'),'primary','submit'))}</form>`
+ $('[data-act=prepNext]').focus()
+}
+
 /* ---------- events ---------- */
 function stop(){dialog.close()}
 dialog.addEventListener('close',()=>{if(session){session=null;render()}if(window.speechSynthesis)speechSynthesis.cancel()})
@@ -807,6 +1038,7 @@ document.addEventListener('submit',e=>{
  e.preventDefault()
  if(e.target.id==='test')session.checked?advance():verify(false)
  if(e.target.id==='chainForm')session.cur.step<=3?chainCheck(false):chainNext()
+ if(e.target.id==='prepForm'){session.pos++;prepQuestion()}
 })
 document.addEventListener('change',e=>{const k=e.target.dataset.view;if(k){view[k]=e.target.checked;shownCells.clear();save();render()}if(e.target.id==='pool')syncAmount()})
 document.addEventListener('input',e=>{if(e.target.id==='amount')syncAmount()})
@@ -842,7 +1074,11 @@ document.addEventListener('click',e=>{
  case 'ok':case 'miss':{const ok=action==='ok';if(!ok)session.wrong.push(session.item);record(session.item.p,ok);return advance()}
  case 'skip':return verify(true)
  case 'chainStart':return chainStart()
- case 'amt':{const n=getPool($('#pool').value).length;$('#amount').value=b.dataset.n==='all'?n:Math.min(n,+b.dataset.n);return syncAmount()}
+ case 'prep':return prepSetup()
+ case 'prepStart':return prepStart()
+ case 'pick':return prepPick(b.dataset.p)
+ case 'prepAgain':session={mode:'prep',list:session.wrong.slice(),pos:0,wrong:[]};return prepQuestion()
+ case 'amt':{const n=poolSize();$('#amount').value=b.dataset.n==='all'?n:Math.min(n,+b.dataset.n);return syncAmount()}
  case 'cSkip':return chainCheck(true)
  case 'chainEnd':return chainEnd()
  default:return
@@ -850,7 +1086,7 @@ document.addEventListener('click',e=>{
  render()
 })
 q.addEventListener('input',render)
-document.addEventListener('keydown',e=>{if(e.key==='/'&&!dialog.open&&document.activeElement!==q){e.preventDefault();q.focus()}if(e.key==='Escape'&&document.activeElement===q&&q.value){q.value='';render()}})
+document.addEventListener('keydown',e=>{if(dialog.open&&session?.mode==='prep'&&["1","2","3"].includes(e.key)&&!e.target.matches?.("input,select")){e.preventDefault();return prepPick(["in","on","at"][e.key-1])}if(e.key==='/'&&!dialog.open&&document.activeElement!==q){e.preventDefault();q.focus()}if(e.key==='Escape'&&document.activeElement===q&&q.value){q.value='';render()}})
 addEventListener('scroll',()=>$('.top').hidden=scrollY<600,{passive:true})
 $('#lead').textContent=`${total} пар противоположных слов с переводом и примерами. Учите по карточкам и проверяйте себя в тесте и цепочке.`
 paint();render()
